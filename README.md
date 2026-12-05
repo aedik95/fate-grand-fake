@@ -1,6 +1,6 @@
 # Fate/Grand Fake
 
-Windows 포터블은 [Releases](../../releases)에서 받으세요. 모바일 또는 데스크톱 브라우저에서 매칭 서비스의 `/chess`를 열면 페토체스 (가명)에 직접 들어갈 수 있습니다.
+Windows 포터블은 [Releases](../../releases)에서 받으세요. [브라우저에서 페토체스 (가명) 열기](https://fate-grand-fake-match.onrender.com/chess)
 
 ## 매칭 서버
 

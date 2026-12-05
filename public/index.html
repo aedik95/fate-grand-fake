@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<head><script>window.__FGF_PUBLIC__=true;window.__FGF_MATCH_URL__="";</script>
+<head><script>window.__FGF_PUBLIC__=true;window.__FGF_MATCH_URL__="https://fate-grand-fake-match.onrender.com";</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fate/Grand Fake · 페이트 그랜드 페이크 v3.50 Public</title>
 <meta name="theme-color" content="#153650">
@@ -1404,6 +1404,7 @@ body:has(.fc-dialog[open]){overflow:hidden}
 
 
 
+
 <link rel="icon" type="image/png" href="assets/brand/grand-fake/icon-256.png">
 </head>
 <body class="opening-pending"><a class="skip-link" href="#main-content">본문으로 이동</a><div class="app">
@@ -1423,6 +1424,7 @@ body:has(.fc-dialog[open]){overflow:hidden}
  <label class="bgm-volume-label" data-bgm-control><span>음량</span><input id="bgmVolume" type="range" min="0" max="100" value="25" oninput="changeBgmVolume(this.value)" aria-label="BGM 음량"><output id="bgmVolumeValue" for="bgmVolume">25%</output></label>
  <audio id="bgmAudio" loop preload="none"></audio>
 </section>
+
 
 
 
@@ -20736,14 +20738,14 @@ const FateChessOnline = (() => {
   const url = new URL(value);
   const local = /^(?:localhost|127\.0\.0\.1|\[::1\]|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(url.hostname);
   if ((url.protocol!=='https:' && !(url.protocol==='http:' && local)) || url.username || url.password) {
-   throw Error('HTTPS 서버 주소를 입력해 주세요. 로컬 서버는 HTTP로 연결할 수 있습니다.');
+   throw Error('매칭 서버에 안전하게 연결할 수 없습니다.');
   }
   return url.origin;
  }
  const resumable = () => !!read(tokenKey);
  async function address() {
+  if (document.documentElement.hasAttribute('data-fc-standalone') && location.hostname!=='chaldea.game' && /^https?:$/.test(location.protocol)) return normalize(location.origin);
   if (window.__FGF_MATCH_URL__) return normalize(window.__FGF_MATCH_URL__);
-  if (document.documentElement.hasAttribute('data-fc-standalone') && /^https?:$/.test(location.protocol)) return normalize(location.origin);
   try {
    const response = await fetch(serviceConfig,{cache:'no-store',signal:AbortSignal.timeout(6000)});
    if (response.ok) return normalize((await response.json()).matchUrl);
@@ -20912,6 +20914,7 @@ const FateChess = (() => {
  const trackedBonds = () => [...new Set([...watches.bonds,...routeWatches()])];
  const drafting = () => ['draft','draftResult'].includes(match?.phase);
  const fightActive = () => match?.phase === 'combat';
+ const canStartGuideBattle = () => mode!=='tutorial' || FATE_CHESS_GUIDE[lesson]?.id==='battle';
  const chosen = () => match.seats[scout].pieces.find(piece => piece.uid === selected);
  const stars = n => '★'.repeat(n);
  const name = id => rules.units[id].fullName;
@@ -21195,7 +21198,7 @@ const FateChess = (() => {
   const seat = player();
   return `<div class="fc-controls"><div class="fc-battle-status"><span>${scout?'다른 진영을 정찰 중':remote?.ready?'다른 진영 준비 대기':seat.streak===0?'편성 단계':Math.abs(seat.streak)+'연'+(seat.streak>0?'승':'패')}</span></div><div class="fc-controls-right">
    <button data-fc="auto" title="출전·대기 서번트에서 장착 장비와 유대를 포함해 전투력이 가장 높은 진형을 편성" ${spendable()&&seat.pieces.length?'':'disabled'}>자동 배치</button>
-   <button class="fc-primary" data-fc="start" ${spendable()&&rules.deployed(seat).length?'':'disabled'}><i>⚔</i> 교전 개시 <kbd>Space</kbd></button></div></div>`;
+   <button class="fc-primary" data-fc="start" ${spendable()&&canStartGuideBattle()&&rules.deployed(seat).length?'':'disabled'}><i>⚔</i> 교전 개시 <kbd>Space</kbd></button></div></div>`;
  }
  function report() {
   if (!match.fight) return '<p>이전 라운드의 결산 내역입니다.</p>';
@@ -21685,6 +21688,7 @@ const FateChess = (() => {
  }
  function launchCombat(force=false) {
   if (mode==='online') { if (spendable()) onlineAction('ready'); return; }
+  if (!canStartGuideBattle()) return;
   const s = player();
   if (force && !rules.deployed(s).length && rules.benched(s).length) rules.autoDeploy(s,bases);
   if (!rules.start(match,bases,{allowEmpty:force})) return;
