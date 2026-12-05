@@ -21,14 +21,21 @@ jobs:
         run: |
           $gameVersion = (Get-Content -LiteralPath 'data.json' -Raw | ConvertFrom-Json).version
           if ($env:RELEASE_TAG -ne ('v'+$gameVersion)) { throw 'Tag must match the game version' }
+          $matchUrl = if ($env:MATCH_URL) { $env:MATCH_URL } else { (Get-Content -LiteralPath 'public/matchmaking.json' -Raw | ConvertFrom-Json).matchUrl }
+          if ($matchUrl) {
+            if ($matchUrl -notmatch '^https://[A-Za-z0-9.-]+(?::[0-9]+)?/?$') { throw 'Invalid MATCH_URL' }
+            $matchHealthUrl = $matchUrl.TrimEnd('/') + '/health'
+            $matchingServer = Invoke-RestMethod -Uri $matchHealthUrl -TimeoutSec 95
+            if ($matchingServer.status -ne 'ok' -or $matchingServer.version -ne $gameVersion) {
+              throw "Deploy the matchmaking server for $env:RELEASE_TAG before publishing the client."
+            }
+          }
           $releaseRoot = Join-Path $env:RUNNER_TEMP 'Chaldea-Public'
           $releaseGame = New-Item -ItemType Directory -Path (Join-Path $releaseRoot 'game') -Force
           Copy-Item -Path 'desktop/*' -Destination $releaseRoot
           Copy-Item -LiteralPath 'public/assets' -Destination $releaseGame -Recurse
           $html = Get-Content -LiteralPath 'public/index.html' -Raw
-          $matchUrl = if ($env:MATCH_URL) { $env:MATCH_URL } else { (Get-Content -LiteralPath 'public/matchmaking.json' -Raw | ConvertFrom-Json).matchUrl }
           $matchLiteral = ConvertTo-Json ([string]$matchUrl) -Compress
-          if ($matchUrl -and $matchUrl -notmatch '^https://[A-Za-z0-9.-]+(?::[0-9]+)?/?$') { throw 'Invalid MATCH_URL' }
           if ($html -notmatch '__FGF_PUBLIC__=true' -or $html -match 'FGFDeveloper339') { throw 'Invalid public build' }
           $html = [regex]::Replace($html,'window\.__FGF_MATCH_URL__="[^"]*";',('window.__FGF_MATCH_URL__='+$matchLiteral+';'))
           Set-Content -LiteralPath (Join-Path $releaseGame 'chaldea_manager_v13 (1).html') -Value $html -Encoding utf8

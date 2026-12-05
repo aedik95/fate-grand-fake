@@ -1,6 +1,6 @@
 # Fate/Grand Fake
 
-Windows 포터블은 [Releases](../../releases)에서 받으세요. [브라우저에서 페토체스 (가명) 열기](https://fate-grand-fake-match.onrender.com/chess)
+Windows 포터블은 [Releases](https://github.com/aedik95/fate-grand-fake/releases)에서 받으세요. [브라우저에서 페토체스 (가명) 열기](https://fate-grand-fake-match.onrender.com/chess)
 
 ## 매칭 서버
 
@@ -12,7 +12,7 @@ Windows 포터블은 [Releases](../../releases)에서 받으세요. [브라우�
 
 `public/matchmaking.json`과 저장소 변수 `MATCH_URL`에 매칭 서비스의 HTTPS 주소를 지정합니다. 플레이어는 Windows와 모바일 양쪽에서 멀티 → 자동 매칭을 누르면 같은 대기열에 입장합니다.
 
-배포본을 갱신한 뒤 `v3.50`과 같은 버전 태그를 푸시하면 GitHub Actions가 공개용 ZIP을 Releases에 올립니다. 새 태그는 `data.json`의 게임 버전과 일치해야 합니다.
+배포본을 갱신하고 같은 커밋을 매칭 서버에 배포하세요. `v3.50` 같은 버전 태그를 푸시하면 GitHub Actions가 공개용 ZIP을 Releases에 올립니다. 새 태그와 매칭 서버의 `/health` 버전은 `data.json`의 게임 버전과 일치해야 합니다.
 
 업데이트 기능을 포함한 포터블은 다음 실행에 새 파일을 자동 적용합니다. 다운로드한 ZIP의 SHA-256을 GitHub 릴리스의 값과 비교합니다. 진행 기록은 설치 폴더의 SaveData에 별도로 저장됩니다.
 
