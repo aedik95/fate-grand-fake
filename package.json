@@ -1,0 +1,6 @@
+{
+  "name": "fate-grand-fake-online",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "scripts": {"start": "node server.cjs"}
+}

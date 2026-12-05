@@ -1,0 +1,8 @@
+SaveData/
+DeveloperData/
+QA-SaveData/
+QA-DeveloperData/
+.fgf-versions/
+.env*
+*.zip
+*.zip.sha256.txt
