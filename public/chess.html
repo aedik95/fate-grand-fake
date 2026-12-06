@@ -42,7 +42,7 @@ body:has(.fc-dialog[open]){overflow:hidden}
 @media(orientation:landscape) and (max-height:460px){.fc-queue-clock{margin:5px auto 8px}.fc-queue-clock time{font-size:32px}}
 .fc-dialog button:disabled:not(.fc-tile):not(.fc-bench-slot):not(.fc-rank):not(.fc-draft-offer){opacity:.54}
 .fc-layout{min-height:0;display:grid;grid-template-columns:clamp(147px,14vw,246px) minmax(0,1fr) clamp(151px,14vw,234px);gap:clamp(8px,1.25vw,21px);padding:clamp(7px,1.3vw,18px);padding-top:10px}
-.fc-touch-rail{display:none}
+.fc-touch-rail,.fc-touch-selection{display:none}
 .fc-center{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}
 .fc-left,.fc-right{min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#62697d #192337;display:flex;flex-direction:column;gap:9px;padding-block:1px}
 .fc-left section,.fc-right section,.fc-bond-detail,.fc-inspect{flex:none;min-width:0;padding:10px;border:1px solid #424e68;border-radius:7px;background:linear-gradient(150deg,#19263de8,#0c1627ed);box-shadow:0 6px 18px #0308132b}
@@ -124,7 +124,7 @@ body:has(.fc-dialog[open]){overflow:hidden}
 .fc-bench-slot:hover:not(:disabled),.fc-bench-slot.selected,.fc-bench-slot.fc-drop{border-color:#ffdf9a;background:#24384b}.fc-bench-slot.selected{box-shadow:0 0 8px #f2cf8a51}
 .fc-bench-art{position:absolute;inset:0;z-index:-2}.fc-bench-art img{display:block;height:100%;width:100%;object-fit:contain;object-position:70% center}.fc-bench-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060e1c 3%,transparent 52%);opacity:.86}
 .fc-bench-slot i{position:absolute;top:1px;left:4px;font-size:9px;font-style:normal;color:#ffe3a5;text-shadow:0 1px 3px #000}.fc-bench-slot>b{position:absolute;bottom:1px;left:3px;right:3px;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;text-shadow:0 1px 3px #000,0 1px 5px #000}.fc-bench-empty{font-size:15px;color:#526581}.fc-bench-slot .fc-equipped-mini{position:absolute;top:2px;right:2px}.fc-bench-slot .rpg-sprite{height:40px;width:40px}
-.fc-dialog [data-uid],.fc-dialog [data-gear]{user-select:none;touch-action:none}.fc-dialog [data-uid]:not(:disabled),.fc-dialog [data-gear]:not(:disabled){cursor:grab}.fc-dialog img{user-select:none;-webkit-user-drag:none}.fc-drag-ghost{position:fixed;translate:-50% -50%;z-index:70;pointer-events:none;filter:drop-shadow(0 1px 12px #e8d08c)}.fc-drag-ghost .rpg-sprite{width:74px;height:74px}.fc-drag-ghost .fc-armament{width:48px}
+.fc-dialog [data-fc="slot"][data-uid],.fc-dialog [data-fc="gear"][data-gear]{user-select:none;-webkit-touch-callout:none;touch-action:none}.fc-dialog [data-uid]:not(:disabled),.fc-dialog [data-gear]:not(:disabled){cursor:grab}.fc-dialog img{user-select:none;-webkit-user-drag:none}.fc-drag-ghost{position:fixed;translate:-50% -50%;z-index:70;pointer-events:none;filter:drop-shadow(0 1px 12px #e8d08c)}.fc-drag-ghost.touch{translate:-50% -89%}.fc-drag-ghost .rpg-sprite{width:74px;height:74px}.fc-drag-ghost .fc-armament{width:48px}
 .fc-market{display:grid;grid-template-columns:clamp(87px,8vw,129px) minmax(0,1fr) clamp(49px,5vw,78px);gap:6px;min-width:0;padding:6px;border:1px solid #6f6a66;border-radius:7px;background:linear-gradient(120deg,#28374b,#161f34 70%,#272c44)}
 .fc-economy{display:grid;gap:4px;grid-template-rows:minmax(18px,1fr) auto auto;min-width:0}.fc-economy button{display:flex;justify-content:space-between;align-items:center;gap:2px;padding:3px 5px;font-size:11px;white-space:nowrap;background:#25364f;border:1px solid #63758b;border-radius:4px}
 .fc-economy button b{font-size:10px;color:var(--fc-gold)}.fc-economy kbd{padding:1px 3px;border-radius:3px;background:#101b2b;color:#aebfd6;font-size:9px}.fc-level{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px;min-width:0;padding:0 3px}.fc-level strong{font:700 20px Georgia;color:#eff8ff;white-space:nowrap}.fc-level small{color:#b4c3d6;font-size:9px;text-align:right;white-space:nowrap}.fc-level i{grid-column:1/-1}.fc-level u{background:linear-gradient(90deg,#539edc,#a5e7fc)}
@@ -334,7 +334,6 @@ body:has(.fc-dialog[open]){overflow:hidden}
 .fc-sell-drop{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:4px;z-index:6;border:2px dashed #cc9c79;border-radius:6px;background:linear-gradient(135deg,#281e2bed,#341f28ed);color:#ffdfb9;font-size:15px;font-weight:750;pointer-events:none}
 .fc-market.selling .fc-sell-drop{display:grid}.fc-market.sell-ready .fc-sell-drop{border-style:solid;background:#63373bf5;color:#fff1d5}
 .fc-sell-drop b{color:#ffd789;font-size:21px}
-.fc-tile,.fc-bench-slot,.fc-backpack button{touch-action:none}
 .fc-shop-head button.fc-catalyst{max-width:190px;color:#fff0c8;background:linear-gradient(110deg,#3d3440,#2a334c);border-color:#a98a5f;font-weight:750}
 .fc-catalyst span{color:#ffdb91}
 .fc-offer-art img{right:0;mask-image:linear-gradient(90deg,transparent 11%,#000 56%);width:100%}
@@ -431,65 +430,247 @@ body:has(.fc-dialog[open]){overflow:hidden}
  .fc-tutorial{gap:6px;padding:4px 3px}.fc-tutorial img{width:70px;max-height:86px;align-self:start;margin-top:16px}
  .fc-guide-balloon{padding:8px}.fc-guide-balloon p{line-height:1.5;word-break:normal}.fc-guide-balloon button{padding-inline:6px}
 }
-@media(orientation:landscape) and (pointer:coarse) and (max-height:550px){
- .fc-dialog{overflow:hidden}
- .fc-shell{height:100%;min-height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
- .fc-header{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:3px 7px}
- .fc-wordmark{gap:5px}.fc-wordmark>i{width:24px;height:24px;font-size:15px}.fc-wordmark h1{font-size:15px}
- .fc-stage-strip{grid-column:2;grid-row:1;min-height:31px;gap:3px;padding:2px 6px}
- .fc-stage,.fc-header-hp{gap:4px}.fc-stage strong,.fc-header-hp strong{font-size:17px}.fc-stage>span{font-size:9px}
- .fc-timeline{padding-inline:2%;gap:2px}
- .fc-timeline b{width:16px;height:16px;font-size:11px}.fc-timeline small{font-size:7px}.fc-timeline::before{top:8px}
- .fc-header-actions{gap:3px}.fc-header-actions button{min-height:32px;padding:3px 6px;font-size:11px}
- .fc-layout{--fc-side-width:clamp(122px,21vw,186px);position:relative;grid-template-columns:minmax(0,1fr) var(--fc-side-width);grid-template-rows:auto minmax(0,1fr);gap:4px 6px;padding:5px 7px;overflow:hidden}
- .fc-center{grid-column:1;grid-row:1 / -1;grid-template-rows:minmax(0,1fr) auto;gap:3px}
- .fc-touch-rail{display:flex;grid-column:2;grid-row:1;gap:3px}
- .fc-touch-rail button{flex:1;min-height:31px;border:1px solid #5a6c86;border-radius:4px;background:#152133;font-size:11px}
- .fc-touch-rail button[aria-pressed="true"]{background:#25475a;border-color:#8bbbca;color:#ecfbff;font-weight:750}
- .fc-layout:has(.fc-forge-notices) .fc-touch-rail [data-key="army"]::after{content:"";display:inline-block;width:5px;height:5px;margin-left:5px;border-radius:50%;background:#a4efc5;vertical-align:middle}
- .fc-left,.fc-right{grid-column:2;grid-row:2;gap:5px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
- .fc-layout:not([data-side="bonds"]) .fc-left,.fc-layout:not([data-side="army"]) .fc-right{display:none}
- .fc-rank,.fc-bond-row{min-height:30px}
- .fc-field{inset:11% 9% 12%}.fc-arena-name{top:4px;left:6px;padding:3px 5px}.fc-arena-name b{font-size:11px}
- .fc-arena-tools{right:6px;top:4px}.fc-army-power{padding:4px 6px}.fc-army-power strong{font-size:18px}
- .fc-arena-clock{top:4px;min-height:33px;gap:6px;padding:3px 7px}.fc-arena-clock time{font-size:24px}.fc-arena-clock span{font-size:9px}
- .fc-field-caption{right:6px;bottom:4px;padding:2px 4px;gap:4px}
- .fc-unit .rpg-sprite{width:clamp(27px,19cqh,50px);height:clamp(27px,19cqh,50px)}
- .fc-dock{gap:3px}.fc-controls{min-height:34px;padding:2px 4px}.fc-controls button{min-height:28px;padding:4px 7px}
- .fc-dialog kbd{display:none}.fc-bench{padding:2px 4px;grid-template-columns:39px minmax(0,1fr)}
- .fc-bench-slots{gap:3px}.fc-bench-slot{height:32px}.fc-offer{height:clamp(46px,14dvh,73px)}
- .fc-market{padding:3px;grid-template-columns:clamp(62px,9vw,90px) minmax(0,1fr) 42px;gap:4px}
- .fc-economy button{min-height:25px;padding:2px 4px}.fc-economy{gap:2px}
- .fc-level strong,.fc-bank strong{font-size:16px}.fc-level small{font-size:8px}.fc-bank span{font-size:8px}
- .fc-shop-head{gap:4px}.fc-shop-head h2{font-size:11px}.fc-shop-head button{padding:3px 4px;font-size:10px}
- .fc-offer-meta>b{font-size:11px}.fc-offer-meta>small{font-size:8px}
- .fc-in-tutorial .fc-layout{--fc-side-width:clamp(186px,30vw,274px)}
- .fc-tutorial{position:absolute;inset:40px 7px 5px auto;width:var(--fc-side-width);align-content:start;justify-items:start;grid-template-columns:1fr;gap:4px;padding:5px;overflow-y:auto}
- .fc-layout:not([data-side="guide"]) .fc-tutorial{display:none}
- .fc-tutorial img{width:72px;max-height:70px}.fc-guide-balloon::before{bottom:auto;top:-6px;left:31px;rotate:45deg}
- .fc-guide-balloon{padding:8px}.fc-guide-balloon p{font-size:14px;line-height:1.48;word-break:normal}
- .fc-draft-title h2{font-size:17px}.fc-draft-board{padding:5px;gap:4px}.fc-draft-floor{gap:4px}
- .fc-draft-offer{min-height:41px;padding:2px}.fc-draft-offer .fc-armament{width:25px}
- .fc-overlay{padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
- .fc-paper{padding:12px;max-height:calc(100dvh - max(7px,env(safe-area-inset-top)) - max(7px,env(safe-area-inset-bottom)))}
- .fc-difficulties,.fc-lobby-content .fc-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .fc-paper .fc-difficulties button{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;gap:5px;padding:6px;min-height:0;text-align:center}
- .fc-difficulty-art{grid-column:1;grid-row:1;height:clamp(57px,28dvh,135px)}
- .fc-difficulty-dialogue{grid-column:1;grid-row:2;min-height:28px;justify-items:center;font-size:11px}
- .fc-difficulty-dialogue::before{left:50%;top:-4px;translate:-50% 0;rotate:45deg}
- .fc-difficulty-name{grid-column:1;grid-row:3;align-self:center;width:calc(100% + 12px);padding:6px 4px 0;border-top:1px solid color-mix(in srgb,var(--mode) 28%,transparent)}
+@media (pointer:coarse) {
+ .fc-inspect [data-fc="sell"] { display:none }
 }
-@media(orientation:landscape) and (pointer:coarse) and (max-height:370px){
- .fc-wordmark h1{font-size:13px}.fc-wordmark>i{display:none}.fc-timeline small{display:none}
- .fc-dock:has(.fc-market){grid-template-columns:minmax(0,1fr) auto}
- .fc-dock:has(.fc-market) .fc-controls{grid-column:2;grid-row:1}
- .fc-dock:has(.fc-market) .fc-battle-status{display:none}
- .fc-dock:has(.fc-market) .fc-bench{grid-column:1;grid-row:1}
- .fc-market{grid-column:1 / -1}
- .fc-controls .fc-primary{padding-inline:6px}.fc-bench-slot{height:28px}
- .fc-economy button{min-height:20px}.fc-shop-head h2{display:none}
- .fc-unit>small,.fc-unit>b,.fc-unit-cost{font-size:8px}
- .fc-lobby-content{padding:10px}.fc-lobby h1{font-size:clamp(29px,7.5dvh,45px)}.fc-lobby-mark{height:34px;width:34px}
+
+@media (max-width:800px), (orientation:landscape) and (pointer:coarse) and (max-height:550px) {
+ .fc-dialog { width:100%; overscroll-behavior:contain; font-size:15px; -webkit-text-size-adjust:100% }
+ .fc-dialog button { touch-action:manipulation }
+ .fc-shell {
+  height:100%; min-height:675px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+ }
+ .fc-shell.fc-lobby { min-height:100%; height:auto }
+ .fc-lobby .fc-close {
+  top:max(8px,env(safe-area-inset-top)); right:max(8px,env(safe-area-inset-right)); min-width:44px; min-height:44px
+ }
+ .fc-lobby-content .fc-mode-grid button { min-height:58px }
+ .fc-mode-grid button span { font-size:13px }
+ .fc-lobby-content>div:last-child button { min-height:44px; font-size:14px }
+
+ .fc-header {
+  position:sticky; top:env(safe-area-inset-top); z-index:9;
+  grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"title menu" "stage stage";
+  gap:4px 7px; padding:5px 7px;
+ }
+ .fc-wordmark { grid-area:title; min-width:0 }
+ .fc-wordmark>i,.fc-wordmark-prefix { display:none }
+ .fc-wordmark h1 { font-size:16px; letter-spacing:0 }
+ .fc-wordmark h1 small { font-size:10px }
+ .fc-header-actions { grid-area:menu; gap:4px }
+ .fc-header-actions button,.fc-touch-rail button {
+  min-height:44px; min-width:38px; padding:4px 6px; font-size:13px;
+ }
+ .fc-header-actions .fc-settings-trigger,.fc-header-actions [data-fc="close"] { min-width:40px }
+ .fc-stage-strip { grid-area:stage; justify-self:start; min-height:42px; grid-template-columns:auto auto; gap:9px; padding:3px 9px }
+ .fc-timeline { display:none }
+ .fc-stage { justify-content:flex-start; gap:5px }
+ .fc-stage>span { font-size:12px }
+ .fc-stage strong,.fc-header-hp strong { font-size:19px }
+ .fc-header-hp { gap:4px; padding-left:5px }
+ .fc-touch-rail { grid-area:stage; justify-self:end; display:flex; gap:4px; z-index:1 }
+ .fc-touch-rail button {
+  border:1px solid #596d89; border-radius:5px; background:#182842; color:#dcebf6; white-space:nowrap
+ }
+ .fc-touch-rail button[aria-pressed="true"] { background:#25475a; border-color:#8bbbca; color:#ecfbff; font-weight:750 }
+ .fc-shell:has(.fc-forge-notices) .fc-touch-rail [data-key="army"]::after {
+  content:""; display:inline-block; width:6px; height:6px; margin-left:4px; border-radius:50%;
+  background:#a4efc5; vertical-align:middle
+ }
+
+ .fc-layout { position:relative; grid-template-columns:minmax(0,1fr); padding:6px; gap:0 }
+ .fc-center { grid-column:1; grid-row:1; grid-template-rows:minmax(215px,1fr) auto; gap:5px }
+ .fc-left,.fc-right,.fc-tutorial {
+  position:absolute; z-index:8; top:6px; right:6px; width:min(390px,calc(100% - 12px));
+  max-height:min(52dvh,460px); padding:7px; overflow:auto; overscroll-behavior:contain;
+  border:1px solid #7787a0; border-radius:8px; background:#111e32; box-shadow:0 10px 34px #020713ab;
+ }
+ .fc-layout:not([data-side="bonds"]) .fc-left,
+ .fc-layout:not([data-side="army"]) .fc-right,
+ .fc-layout:not([data-side="guide"]) .fc-tutorial { display:none }
+ .fc-left .fc-inspect { order:-1 }
+ .fc-left h2,.fc-right h2 { font-size:15px }
+ .fc-rank,.fc-bond-row,.fc-backpack>button { min-height:43px }
+ .fc-rank span b,.fc-bond-row strong { font-size:13px }
+ .fc-guide-balloon p { font-size:15px; line-height:1.5; word-break:normal }
+ .fc-guide-balloon button,.fc-inspect footer button,.fc-inventory header button { min-height:40px }
+
+ .fc-field { inset:44px 4.5% 25px }
+ .fc-grid { border:1px solid #879fb867 }
+ .fc-arena-name { top:5px; left:5px; gap:1px; max-width:31%; padding:3px 5px }
+ .fc-arena-name b { font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+ .fc-arena-name span,.fc-field-caption span { font-size:10px }
+ .fc-arena-tools { right:5px; top:5px }
+ .fc-arena-tools .fc-return { min-height:36px; padding:4px; font-size:11px }
+ .fc-army-power { gap:4px; padding:4px 6px }
+ .fc-army-power span,.fc-army-power small { font-size:10px }
+ .fc-army-power strong { font-size:19px }
+ .fc-board.scouting .fc-arena-clock { top:43px }
+ .fc-arena-clock { top:5px; min-height:35px; flex-direction:row; gap:5px; padding:3px 6px }
+ .fc-arena-clock time { font-size:23px }
+ .fc-arena-clock span { font-size:10px }
+ .fc-field-caption { right:5px; bottom:4px; padding:2px 5px }
+ .fc-unit .rpg-sprite { width:clamp(36px,16cqh,62px); height:clamp(36px,16cqh,62px) }
+ .fc-unit>b { font-size:11px }
+
+ .fc-dock { gap:5px }
+ .fc-dialog kbd { display:none }
+ .fc-controls { min-height:46px; gap:4px; padding:2px 4px }
+ .fc-controls-right { gap:4px }
+ .fc-controls button,.fc-controls .fc-primary { min-height:40px; padding:4px 7px; font-size:13px }
+ .fc-prep-controls:has(.fc-touch-selection) .fc-battle-status { display:none }
+ .fc-touch-selection { display:flex; align-items:center; min-width:0; color:#c4d8ed; font-size:12px; padding-inline-start:3px; word-break:keep-all }
+ .fc-touch-selection .fc-unit-details {
+  max-width:100%; text-overflow:ellipsis; overflow:hidden; text-align:left; color:#ebf7ff; background:#1d3750;
+ }
+
+ .fc-bench { grid-template-columns:minmax(0,1fr); gap:4px; padding:4px }
+ .fc-bench-head { display:flex; justify-content:space-between; padding-inline:2px }
+ .fc-bench-head strong,.fc-bench-head span { font-size:12px }
+ .fc-bench-slots { gap:3px }
+ .fc-bench-slot { height:46px }
+ .fc-bench-slot>b { font-size:10px }
+
+ .fc-market {
+  grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"economy funds" "offers offers";
+  padding:5px; gap:4px; align-content:start;
+ }
+ .fc-economy,.fc-bank { display:flex; align-items:center; gap:4px; min-width:0 }
+ .fc-economy { grid-area:economy }
+ .fc-economy button { min-height:42px; padding:4px; font-size:12px; white-space:nowrap }
+ .fc-economy .fc-level { padding:3px 4px }
+ .fc-level strong,.fc-bank strong { font-size:17px; white-space:nowrap }
+ .fc-level small,.fc-bank span { font-size:10px; white-space:nowrap }
+ .fc-bank { grid-area:funds; justify-content:center; padding:4px 6px }
+ .fc-bank i { font-size:13px }
+ .fc-offers { grid-area:offers }
+ .fc-shop-head { min-height:40px; gap:4px }
+ .fc-shop-head h2 { display:block; font-size:13px }
+ .fc-shop-head button,.fc-shop-head button.fc-catalyst { font-size:12px; min-height:36px; padding:3px 5px; max-width:110px }
+ .fc-probability { gap:4px }
+ .fc-probability span { font-size:10px }
+ .fc-offer-row { gap:4px }
+ .fc-offer { height:78px }
+ .fc-offer-top>strong,.fc-offer-top>span { font-size:11px }
+ .fc-offer-meta { padding:3px }
+ .fc-offer-meta>b {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  font-size:12px; line-height:1.18; white-space:normal; overflow-wrap:anywhere;
+ }
+ .fc-offer-meta>small { font-size:10px }
+ .fc-sell-drop { font-size:19px; background:#44292fee; border-color:#ffd0a2 }
+ .fc-sell-drop b { font-size:25px }
+ .fc-market.sell-ready .fc-sell-drop { background:#643922f5 }
+
+ .fc-overlay {
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+   max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))
+ }
+ .fc-paper {
+  padding:13px; overscroll-behavior:contain;
+  max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))
+ }
+ .fc-paper button { min-height:42px; font-size:14px }
+ .fc-paper input,.fc-paper select { min-height:42px; font-size:16px }
+ .fc-paper input[type="range"] { min-height:28px }
+ .fc-catalog-info b,.fc-paper .fc-track-grid b,.fc-paper .fc-forge-grid b { font-size:14px }
+ .fc-catalog-info small,.fc-catalog-info em { font-size:11px }
+ .fc-paper p { line-height:1.55 }
+}
+
+@media (max-width:470px) {
+ .fc-shop-head h2 { display:none }
+ .fc-offer-meta>small { display:none }
+ .fc-bench-slot.occupied i:not(.fc-armament) { display:block; top:1px; left:auto; right:2px; font-size:8px }
+ .fc-bench-slot .fc-equipped-mini { top:14px }
+ .fc-wordmark h1 small { display:block }
+}
+
+@media (max-width:360px) {
+ .fc-catalog-label,.fc-arena-clock span { display:none }
+}
+
+@media (orientation:portrait) and (max-width:800px) and (max-height:680px) {
+ .fc-shell { min-height:525px }
+ .fc-center { grid-template-rows:minmax(154px,1fr) auto }
+ .fc-field { inset:40px 4.5% 19px }
+ .fc-bench { grid-template-columns:39px minmax(0,1fr); align-items:center }
+ .fc-bench-head { display:grid; justify-content:center; line-height:1.1 }
+ .fc-bench-head strong,.fc-bench-head span { font-size:11px }
+ .fc-bench-slot { height:42px }
+ .fc-offer { height:65px }
+}
+
+@media (orientation:landscape) and (pointer:coarse) and (max-height:550px) {
+ .fc-shell { min-height:290px }
+ .fc-header {
+  grid-template-columns:auto minmax(0,1fr) auto auto; grid-template-areas:"title stage panels menu";
+  padding:3px 6px; gap:5px;
+ }
+ .fc-wordmark h1 { font-size:15px }
+ .fc-stage-strip { justify-self:stretch; justify-content:space-between; min-height:40px }
+ .fc-touch-rail { grid-area:panels }
+ .fc-center { grid-template-rows:minmax(0,1fr) auto }
+ .fc-center:has(.fc-market) {
+  grid-template-columns:minmax(0,1fr) clamp(216px,31%,285px);
+  grid-template-rows:minmax(0,1fr) auto auto;
+ }
+ .fc-center:has(.fc-market) .fc-dock { display:contents }
+ .fc-center:has(.fc-market) .fc-arena { grid-area:1 / 1 }
+ .fc-center:has(.fc-market) .fc-bench { grid-area:2 / 1 }
+ .fc-center:has(.fc-market) .fc-controls { grid-area:3 / 1 }
+ .fc-market { grid-area:1 / 2 / -1; grid-template-rows:auto minmax(0,1fr); align-content:stretch }
+ .fc-bench { grid-template-columns:41px minmax(0,1fr); align-items:center }
+ .fc-bench-head { display:grid; justify-content:center; line-height:1.1 }
+ .fc-bench-head strong,.fc-bench-head span { font-size:11px }
+ .fc-bench-slot { height:42px }
+ .fc-field { inset:40px 4.5% 21px }
+ .fc-offers { display:flex; flex-direction:column; min-height:0 }
+ .fc-shop-head h2 { display:none }
+ .fc-shop-head { flex-wrap:wrap; flex:none; min-height:34px }
+ .fc-probability { order:1; margin-left:auto }
+ .fc-offer-row { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(47px,1fr) }
+ .fc-offer { height:100%; min-height:47px }
+ .fc-offer:last-child { grid-column:1 / -1 }
+ .fc-economy button { min-height:38px }
+ .fc-bank { gap:2px; padding-inline:4px }
+ .fc-bank span,.fc-bank i { display:none }
+ .fc-tutorial { left:6px; right:auto; width:min(375px,50%); max-height:54dvh }
+ .fc-tutorial img { width:68px; max-height:82px }
+ .fc-draft-title h2 { font-size:18px }
+ .fc-draft-board { padding:5px; gap:4px }
+ .fc-draft-offer { min-height:44px; padding:2px }
+ .fc-draft-offer .fc-armament { width:27px }
+ .fc-difficulties,.fc-lobby-content .fc-mode-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+ .fc-paper .fc-difficulties button {
+  grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto auto;
+  justify-items:center; gap:5px; padding:6px; min-height:0; text-align:center;
+ }
+ .fc-difficulty-art { grid-column:1; grid-row:1; height:clamp(57px,28dvh,135px) }
+ .fc-difficulty-dialogue { grid-column:1; grid-row:2; min-height:28px; justify-items:center; font-size:12px }
+ .fc-difficulty-dialogue::before { left:50%; top:-4px; translate:-50% 0; rotate:45deg }
+ .fc-difficulty-name {
+  grid-column:1; grid-row:3; align-self:center; width:calc(100% + 12px);
+  padding:6px 4px 0; border-top:1px solid color-mix(in srgb,var(--mode) 28%,transparent);
+ }
+}
+
+@media (orientation:landscape) and (pointer:coarse) and (max-height:550px) and (min-width:740px) {
+ .fc-stage-strip { grid-template-columns:auto minmax(0,1fr) auto }
+ .fc-timeline { display:flex; padding-inline:2% }
+ .fc-timeline b { width:17px; height:17px; font-size:11px }
+ .fc-timeline small { font-size:8px }
+ .fc-timeline::before { top:9px }
+}
+
+@media (orientation:landscape) and (pointer:coarse) and (max-width:690px) {
+ .fc-wordmark h1 { font-size:13px }
+ .fc-header-actions button,.fc-touch-rail button { padding-inline:4px; font-size:12px }
+ .fc-stage>span { display:none }
+ .fc-stage-strip { gap:3px; padding-inline:5px }
+ .fc-level small { display:none }
+ .fc-controls button,.fc-controls .fc-primary { font-size:12px; padding-inline:5px }
 }
 </style></head>
 <body><button id="openMatch" class="fc-entry">영자 가상 전장・시뮬라크라(가칭) 열기</button><a href="/" style="color:#dbecff">Fate Grand Fake 0.1 BETA 본편</a><p id="fc-exit-status" role="status"></p>
@@ -2798,7 +2979,7 @@ const FateChessOnline = (() => {
 const FATE_CHESS_GUIDE = [
  {id:'intro',title:'칼데아 영기 모의전',selector:'.fc-arena',text:'선배, 모의전에 오신 걸 환영해요. 이번에는 마스터가 직접 공격하는 대신, 서번트를 소환해 진형을 꾸립니다. 역할을 나누고 유대를 연결할수록 같은 서번트도 훨씬 든든해져요. 연습에서 쓴 골드나 서번트는 본편에 영향을 주지 않습니다.'},
  {id:'summon',title:'영기 소환과 합성',selector:'[data-fc="buy"][data-i="0"],.fc-bench',text:'상점 첫 칸에 있는 저를 눌러 소환해 보세요. 카드의 G와 테두리 색은 소환 비용인 1~5성을 뜻해요. 같은 서번트가 같은 강화 단계로 세 기 모이면 다음 단계로 합쳐지고, 새로 소환한 서번트는 먼저 대기석에 들어옵니다.'},
- {id:'deploy',title:'배치와 역할',selector:'.fc-bench-slot.occupied,.fc-tile.friendly:not(.occupied)',text:'대기석의 저를 아군 칸으로 끌어 놓거나, 저를 먼저 누른 다음 빈 칸을 골라 주세요. 방패나 근접 서번트는 앞줄, 사거리 긴 서번트는 뒷줄에 둘 수 있습니다. 다 편성한 뒤에도 칸을 바꿀 수 있고, 대기 서번트를 상점에 놓으면 매각할 수 있어요.'},
+ {id:'deploy',title:'배치와 역할',selector:'.fc-bench-slot.occupied,.fc-tile.friendly:not(.occupied)',text:'대기석의 저를 아군 칸으로 끌어 놓거나, 저를 먼저 누른 다음 빈 칸을 골라 주세요. 방패나 근접 서번트는 앞줄, 사거리 긴 서번트는 뒷줄에 둘 수 있습니다. 서번트를 팔고 싶을 땐 상점으로 끌어 보세요. 손을 떼기 전에 받을 골드를 확인할 수 있어요.'},
  {id:'economy',title:'골드와 마스터 레벨',selector:'.fc-market',text:'골드는 소환, 갱신, 경험치에 나누어 씁니다. 10G마다 라운드 결산에서 이자를 1G씩, 최대 5G까지 받습니다. 마스터 레벨이 오르면 출전 가능한 서번트 수와 상점의 등장 확률이 달라져요. 상점에 남겨 둘 카드가 있다면 잠금 버튼을 눌러 주세요.'},
  {id:'catalog',title:'영기 도감',selector:'[data-fc="catalog"]',action:'catalog',text:'영기 도감에 이름이나 보구를 입력하면 찾는 서번트를 고를 수 있습니다. 비용을 여럿 선택하거나 유대로 좁힐 수도 있어요. 상세에서 보구와 고유 기술, 소속을 먼저 보고 필요한 자리가 어디인지 생각해 보면 좋겠습니다.'},
  {id:'bonds',title:'진형 유대',selector:'.fc-bond-panel',text:'유대 옆 숫자는 그 유대를 지닌 서로 다른 출전 영기의 수예요. 같은 서번트를 여러 기 올려도 한 기로 셉니다. 요구 수를 채우면 해당 단계가 켜지고, 유대를 누르면 정확한 효과와 이 유대를 지닌 서번트들을 볼 수 있어요.'},
@@ -2833,7 +3014,7 @@ const FateChess = (() => {
  let tooltipAnchor = null, modalReturn = null;
  let solo, mode = 'menu', lesson = -1, countdown, remote = null, remoteOffset = 0, connectionError = '';
  let connectDeadline = 0, exitDestination = '', leaving = false, factionName = '';
- let fusionUid = null, sideView = 'army';
+ let fusionUid = null, sideView = '';
  let settlement = '', settlementTimer;
  try {
   factionName = localStorage.getItem(factionKey) || '';
@@ -2959,9 +3140,10 @@ const FateChess = (() => {
  function header() {
   const s = player();
   const hp = fightActive() ? match.fight.standings.find(u => u.i===0).hp : s.hp;
-  return `<header class="fc-header"><div class="fc-wordmark"><i>✧</i><h1>${gameWordmark}</h1></div>
+  return `<header class="fc-header"><div class="fc-wordmark"><i>✧</i><h1 aria-label="${gameName}">${gameWordmark.replace('영자 가상 전장・','<span class="fc-wordmark-prefix">영자 가상 전장・</span>')}</h1></div>
    <div class="fc-stage-strip"><div class="fc-stage"><strong>${rules.stage(match.round)}</strong><span>${phaseName()}</span></div>${timeline()}<div class="fc-header-hp" title="진영 내구"><i>♥</i><strong>${hp}</strong></div></div>
-   <nav class="fc-header-actions" aria-label="전장 메뉴"><button data-fc="catalog">영기 도감</button><button data-fc="help">규칙</button><button data-fc="${match.phase==='finish'?'finish':mode==='single'?'restart':'menu'}">${match.phase==='finish'?'결과':mode==='single'?'새 판':'메뉴'}</button>${settingsButton()}<button data-fc="close" aria-label="시뮬라크라 나가기">×</button></nav></header>`;
+   <nav class="fc-header-actions" aria-label="전장 메뉴"><button data-fc="catalog" aria-label="영기 도감"><span class="fc-catalog-label">영기 </span>도감</button><button data-fc="help">규칙</button><button data-fc="${match.phase==='finish'?'finish':mode==='single'?'restart':'menu'}">${match.phase==='finish'?'결과':mode==='single'?'새 판':'메뉴'}</button>${settingsButton()}<button data-fc="close" aria-label="시뮬라크라 나가기">×</button></nav>
+   <nav class="fc-touch-rail" aria-label="전장 보조 패널">${mode==='tutorial'?`<button data-fc="side-view" data-key="guide" aria-controls="fc-guide-side" aria-pressed="${sideView==='guide'}">안내</button>`:''}<button data-fc="side-view" data-key="bonds" aria-controls="fc-bond-side" aria-pressed="${sideView==='bonds'}">유대</button><button data-fc="side-view" data-key="army" aria-controls="fc-army-side" aria-pressed="${sideView==='army'}">진영·장비</button></nav></header>`;
  }
  function bondInfo(key,counts) {
   const t = rules.traits[key], n = counts[key] || 0;
@@ -3110,7 +3292,7 @@ const FateChess = (() => {
   const s = player(), money = s.gold, level = s.level;
   const trackedB = trackedBonds();
   return `<section class="fc-market" aria-label="소환 상점">
-   <div class="fc-sell-drop" aria-hidden="true">이곳에 놓아 매각 <b></b></div>
+   <div class="fc-sell-drop" aria-hidden="true">여기에 놓으면 판매 <b></b></div>
    <div class="fc-economy"><div class="fc-level"><strong>Lv.${level}</strong><small>${level===rules.maxLevel?'최대':s.xp+' / '+rules.costs[level]+' XP'}</small><i><u style="width:${level===rules.maxLevel?100:s.xp/rules.costs[level]*100}%"></u></i></div>
     <button data-fc="xp" ${!spendable()||level===rules.maxLevel||money<4?'disabled':''}><kbd>F</kbd> 경험치 <b>4G</b></button>
     <button data-fc="roll" ${!spendable()||money<2?'disabled':''}><kbd>R</kbd> 갱신 <b>2G</b></button>
@@ -3131,6 +3313,12 @@ const FateChess = (() => {
     }).join('')}</div></div>
    <div class="fc-bank" title="10G당 이자 +1G, 최대 5G"><i>◆</i><strong>${money}</strong><span>이자 +${Math.min(5,Math.floor(money/10))}</span></div></section>`;
  }
+ function touchSelection() {
+  if (!spendable()) return '';
+  const piece = chosen(), unit = piece && rules.units[piece.id];
+  return `<div class="fc-touch-selection">
+   ${unit?`<button class="fc-unit-details" data-fc="unit-details" aria-label="${escapeAttr(unit.fullName+' 상세 정보')}">${text(unit.name)} <span aria-hidden="true">›</span></button>`:`<span>${player().pieces.length?'상점으로 끌어서 판매':'상점에서 서번트를 소환하세요'}</span>`}</div>`;
+ }
  function combatStrip() {
   const last = match.history.at(-1);
   if (fightActive()) return `<div class="fc-controls"><div class="fc-battle-status"><b data-fc-timer>00.0</b><span>${remote?.ready?'다른 진영 대기':'자동 교전'}</span></div><div class="fc-controls-right">
@@ -3141,7 +3329,7 @@ const FateChess = (() => {
     <button class="fc-primary" data-fc="next" ${remote?.ready?'disabled':''}>${remote?.ready?'다른 진영 대기':match.reward?'유물 선택':rules.draftReady(match)?'보구 회랑으로':'다음 라운드'} <kbd>Space</kbd></button></div></div>`;
   if (match.phase==='finish') return '<div class="fc-controls"><button data-fc="finish" class="fc-primary">최종 순위 보기</button></div>';
   const seat = player();
-  return `<div class="fc-controls"><div class="fc-battle-status"><span>${scout?'다른 진영을 정찰 중':remote?.ready?'다른 진영 준비 대기':seat.streak===0?'편성 단계':Math.abs(seat.streak)+'연'+(seat.streak>0?'승':'패')}</span></div><div class="fc-controls-right">
+  return `<div class="fc-controls fc-prep-controls"><div class="fc-battle-status"><span>${scout?'다른 진영을 정찰 중':remote?.ready?'다른 진영 준비 대기':seat.streak===0?'편성 단계':Math.abs(seat.streak)+'연'+(seat.streak>0?'승':'패')}</span></div>${touchSelection()}<div class="fc-controls-right">
    <button data-fc="auto" title="출전·대기 서번트에서 장착 장비와 유대를 포함해 전투력이 가장 높은 진형을 편성" ${spendable()&&seat.pieces.length?'':'disabled'}>자동 배치</button>
    <button class="fc-primary" data-fc="start" ${spendable()&&canStartGuideBattle()&&rules.deployed(seat).length?'':'disabled'}><i>⚔</i> 교전 개시 <kbd>Space</kbd></button></div></div>`;
  }
@@ -3152,6 +3340,7 @@ const FateChess = (() => {
   return `<div class="fc-report"><h3>아군이 준 피해</h3>${rows.map(u => `<div><span>${text(rules.units[u.id].name)}</span><i><u style="width:${u.damageDone/max*100}%"></u></i><b>${u.damageDone}</b></div>`).join('')}</div>`;
  }
  function modal(content,kind='note') {
+  clearDrag();
   hideTip();
   const shell = dialog.querySelector('.fc-shell');
   let overlay = dialog.querySelector('.fc-overlay');
@@ -3179,7 +3368,7 @@ const FateChess = (() => {
  }
  function help() {
   modal(`<h2>BB짱의 작전 안내</h2><p class="fc-catalog-hint">이리 오세요, 선배. 첫 판에서 헤매지 않도록 제가 먼저 알려 드릴게요. 이왕이면 결승에서 만나는 게 재밌잖아요?</p><div class="fc-help">
-   <p><b>영기 소환과 편성</b> 카드에 적힌 1~5성이 소환 비용이에요. 같은 서번트를 같은 강화 단계로 세 기 모으면 한 단계 올라갑니다. 대기석에서 전장으로 끌어 올리면 출전, 상점으로 끌어 놓으면 매각. 고민될 땐 자동 배치에 한 번 맡겨 보세요.</p>
+   <p><b>영기 소환과 편성</b> 카드에 적힌 1~5성이 소환 비용이에요. 같은 서번트를 같은 강화 단계로 세 기 모으면 한 단계 올라갑니다. 서번트를 끌어서 옮기거나, 서번트를 누른 뒤 빈 칸을 눌러 보세요. 팔고 싶다면 서번트를 상점에 끌어 놓으시면 돼요.</p>
    <p><b>유대와 촉매</b> 같은 유대의 서로 다른 영기를 함께 출전시키면 보너스가 켜져요. 목표가 정해졌다면 촉매부터 고르세요. 선배가 찾는 유대는 소환 상점의 첫 칸에 우선 챙겨 둘게요.</p>
    <p><b>골드와 편성 시간</b> 갱신은 2G, 경험치 4는 4G예요. 남겨 둔 10G마다 이자를 1G씩, 최대 5G 받습니다. 첫 편성은 2분, 그 뒤로는 60초예요. 결산은 15초면 지나가니 다음 한 수는 미리 생각해 두시고요.</p>
    <p><b>보구 회랑과 제작</b> 2–4부터 보스 교전을 마치면 내구가 낮은 진영부터 보구를 골라요. 교전에서 얻은 재료로 공방에서 직접 만들 수도 있답니다. 지금 출전 중인 서번트에게 어울리는 조합은 전장 오른쪽에서 ✓ 한 번이면 제작부터 장착까지 끝이에요.</p>
@@ -3438,7 +3627,7 @@ const FateChess = (() => {
   clearTimeout(draftTimer);
   FateChessOnline.suspend();
   mode = 'menu'; match = null; scout = 0; remote = null; lesson = -1; connectDeadline = 0;
-  if (sideView==='guide') sideView = 'army';
+  sideView = '';
   render();
  }
  function exitReport(result,credited) {
@@ -3508,7 +3697,10 @@ const FateChess = (() => {
    if (fightActive()) runPlayback();
    else if (match.phase==='finish') finishPanel();
    else if (prep() && match.round===1 && !player().initialFocus) catalystIntro();
-  } else if (previous?.revision!==packet.revision && !fightActive() && !dialog.querySelector('.fc-overlay')) render();
+  } else if (previous?.revision!==packet.revision && !fightActive() && !dialog.querySelector('.fc-overlay')) {
+   if (drag) drag.refresh = true;
+   else render();
+  }
   tickClock();
  }
  function networkError(error) {
@@ -3554,6 +3746,7 @@ const FateChess = (() => {
   }
  }
  function render() {
+  clearDrag();
   hideTip();
   if (dialog.open) syncMusic();
   const focus = document.activeElement?.dataset;
@@ -3574,8 +3767,7 @@ const FateChess = (() => {
   }
   const s = match.seats[scout];
   dialog.innerHTML = `<div class="fc-shell ${drafting()?'drafting':''} ${mode==='tutorial'?'fc-in-tutorial':''}">${header()}
-   <div class="fc-layout" data-side="${sideView}">${bonds(s)}<div class="fc-center">${drafting()?draftCourt():board(s)}<div class="fc-dock">${mode==='tutorial'?lessonPanel():''}${combatStrip()}${drafting()?'':bench(s)}${prep()?shop():''}</div></div>${standings()}
-   <nav class="fc-touch-rail" aria-label="전장 보조 패널">${mode==='tutorial'?`<button data-fc="side-view" data-key="guide" aria-controls="fc-guide-side" aria-pressed="${sideView==='guide'}">안내</button>`:''}<button data-fc="side-view" data-key="bonds" aria-controls="fc-bond-side" aria-pressed="${sideView==='bonds'}">유대</button><button data-fc="side-view" data-key="army" aria-controls="fc-army-side" aria-pressed="${sideView==='army'}">진영</button></nav></div>
+   <div class="fc-layout" data-side="${sideView}">${bonds(s)}<div class="fc-center">${drafting()?draftCourt():board(s)}<div class="fc-dock">${mode==='tutorial'?lessonPanel():''}${combatStrip()}${drafting()?'':bench(s)}${prep()?shop():''}</div></div>${standings()}</div>
    <div class="fc-toast" role="status">${text(storageError?'저장 공간에 접근할 수 없어요.':noticeText)}</div></div>`;
   draftArrival = false;
   if (mode==='tutorial') dialog.querySelectorAll(FATE_CHESS_GUIDE[lesson]?.selector || '.fc-tutorial').forEach(el => el.classList.add('fc-guide-focus'));
@@ -3771,12 +3963,20 @@ const FateChess = (() => {
  }
  function sellPiece(uid) {
   if (!spendable()) return;
+  const piece = player().pieces.find(unit => unit.uid===uid);
+  if (!piece) return;
+  const message = rules.units[piece.id].name+' 판매 · +'+rules.value(piece)+'G';
   if (mode==='online') {
-   onlineAction('sell',{id:uid}).then(reply=>{if(reply?.accepted){ selected=null; audio('sell'); render(); }});
+   onlineAction('sell',{id:uid}).then(reply=>{if(reply?.accepted){ selected=null; audio('sell'); render(); notice(message); }});
    return;
   }
   if (!rules.sell(match,player(),uid)) return;
-  selected = null; audio('sell'); persist(); render();
+  selected = null; audio('sell'); persist(); render(); notice(message);
+ }
+ function setSideView(key) {
+  sideView = key;
+  dialog.querySelector('.fc-layout').dataset.side = key;
+  for (const button of dialog.querySelectorAll('[data-fc="side-view"]')) button.setAttribute('aria-pressed',String(button.dataset.key===key));
  }
  function flashFusion(piece) {
   fusionUid = piece.uid;
@@ -3785,9 +3985,12 @@ const FateChess = (() => {
  function handle(action,data={}) {
   FateChessEffects.unlock();
   if (action==='side-view') {
-   sideView = data.key;
-   dialog.querySelector('.fc-layout').dataset.side = sideView;
-   for (const button of dialog.querySelectorAll('[data-fc="side-view"]')) button.setAttribute('aria-pressed',String(button.dataset.key===sideView));
+   setSideView(sideView===data.key ? '' : data.key);
+   return;
+  }
+  if (action==='unit-details') {
+   setSideView('bonds');
+   dialog.querySelector('.fc-left').scrollTop = 0;
    return;
   }
   if (action==='settings') { openSettings(); return; }
@@ -3905,7 +4108,7 @@ const FateChess = (() => {
   if (action==='focus') { setFocus(player().focus===data.key?'':data.key); return; }
   if (action==='bond') { activeBond = activeBond===data.key?'':data.key; updateSide(); return; }
   if (action==='scout' && !fightActive() && !drafting()) {
-   scout = Number(data.i); selected = null; selectedGear = null; activeBond = ''; render(); return;
+   scout = Number(data.i); selected = null; selectedGear = null; activeBond = ''; sideView = ''; render(); return;
   }
   if (fightActive()) {
    if (action==='pause') { paused = !paused; dialog.querySelector('[data-fc="pause"]').textContent = paused?'재생':'일시정지'; }
@@ -3994,13 +4197,13 @@ const FateChess = (() => {
   }
   persist(); render();
  }
- function dragTarget(event) {
-  return document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-slot]:not(:disabled)');
- }
  function clearDrag() {
-  drag?.ghost?.remove(); drag?.target?.classList.remove('fc-drop');
-  drag?.market?.classList.remove('selling','sell-ready');
+  const current = drag;
   drag = null;
+  if (!current) return;
+  current.ghost?.remove(); current.target?.classList.remove('fc-drop');
+  current.market?.classList.remove('selling','sell-ready');
+  if (dialog.hasPointerCapture(current.pointer)) dialog.releasePointerCapture(current.pointer);
  }
  function trackDrag(event) {
   if (!drag || drag.pointer!==event.pointerId) return;
@@ -4008,8 +4211,9 @@ const FateChess = (() => {
    if (Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<8) return;
    const piece = drag.item ? player().inventory.find(item => item.uid===drag.uid) : player().pieces.find(unit => unit.uid===drag.uid);
    if (!piece) { clearDrag(); return; }
-   drag.ghost = document.createElement('span'); drag.ghost.className = 'fc-drag-ghost';
+   drag.ghost = document.createElement('span'); drag.ghost.className = 'fc-drag-ghost'+(drag.touch?' touch':'');
    drag.ghost.innerHTML = drag.item ? gearIcon(piece.key) : sprite(piece.id);
+   suppressClick = true;
    hideTip();
    if (!drag.item) {
     drag.market = dialog.querySelector('.fc-market');
@@ -4018,12 +4222,30 @@ const FateChess = (() => {
     if (price) price.textContent = '+'+rules.value(piece)+'G';
    }
    dialog.append(drag.ghost); dialog.setPointerCapture(event.pointerId);
+   if (drag.item && drag.touch) setSideView('');
   }
   drag.ghost.style.left = event.clientX+'px'; drag.ghost.style.top = event.clientY+'px';
-  drag.market?.classList.toggle('sell-ready',!!document.elementFromPoint(event.clientX,event.clientY)?.closest('.fc-market'));
-  const target = dragTarget(event);
+  const hit = document.elementFromPoint(event.clientX,event.clientY);
+  drag.market?.classList.toggle('sell-ready',hit?.closest('.fc-market')===drag.market);
+  const target = hit?.closest('[data-slot]:not(:disabled)');
   if (target !== drag.target) {
    drag.target?.classList.remove('fc-drop'); target?.classList.add('fc-drop'); drag.target = target;
+  }
+ }
+ function endDrag(event,drop=false) {
+  if (!drag || drag.pointer!==event.pointerId) return;
+  const {uid,item,ghost,market,refresh} = drag;
+  const hit = drop && ghost ? document.elementFromPoint(event.clientX,event.clientY) : null;
+  const sell = market && hit?.closest('.fc-market')===market;
+  const target = hit?.closest('[data-slot]:not(:disabled)');
+  clearDrag();
+  if (refresh) requestAnimationFrame(() => {
+   if (dialog.open && !drag && prep() && !dialog.querySelector('.fc-overlay')) render();
+  });
+  if (sell) sellPiece(uid);
+  else if (target) {
+   const slot = Number(target.dataset.slot);
+   if (item) equipTo(rules.at(player(),slot),uid); else moveTo(uid,slot);
   }
  }
  function open() {
@@ -4034,7 +4256,7 @@ const FateChess = (() => {
    dialog.className = 'fc-dialog'; dialog.setAttribute('aria-label',gameName);
    document.body.append(dialog);
    dialog.addEventListener('click',event => {
-    if (suppressClick) { suppressClick = false; return; }
+    if (suppressClick && event.detail!==0) { suppressClick = false; event.preventDefault(); return; }
     const button = event.target.closest('button[data-fc]');
     if (button && !button.disabled) handle(button.dataset.fc,button.dataset);
    });
@@ -4094,34 +4316,30 @@ const FateChess = (() => {
     if (typeof setBgmPausedForChess==='function') setBgmPausedForChess(false);
     playback = null; paused = false; clearDrag(); hideTip(); modalReturn = null;
     mode = 'menu'; match = null; remote = null;
-    if (sideView==='guide') sideView = 'army';
+    sideView = '';
    });
+   const dragHandle = '[data-fc="slot"][data-uid]:not(:disabled),[data-fc="gear"][data-gear]:not(:disabled)';
    dialog.addEventListener('pointerdown',event => {
+    if (event.button!==0 || !event.isPrimary) return;
     suppressClick = false;
-    const tile = event.target.closest('[data-uid],[data-gear]');
-    if (!spendable() || !tile || event.button!==0 || !event.isPrimary) return;
-    drag = {pointer:event.pointerId,uid:Number(tile.dataset.uid || tile.dataset.gear),item:!!tile.dataset.gear,
+    const tile = event.target.closest(dragHandle);
+    if (!spendable() || !tile || dialog.querySelector('.fc-overlay')) return;
+    drag = {pointer:event.pointerId,uid:Number(tile.dataset.uid ?? tile.dataset.gear),item:tile.hasAttribute('data-gear'),touch:event.pointerType==='touch',
      x:event.clientX,y:event.clientY,ghost:null,target:null};
    });
+   dialog.addEventListener('dragstart',event => { if (event.target.closest(dragHandle)) event.preventDefault(); });
    dialog.addEventListener('pointermove',trackDrag);
-   dialog.addEventListener('lostpointercapture',clearDrag);
-   dialog.addEventListener('pointercancel',clearDrag);
-   dialog.addEventListener('pointerup',event => {
-    if (!drag || drag.pointer!==event.pointerId) return;
-    const sell = !drag.item && drag.ghost && !!document.elementFromPoint(event.clientX,event.clientY)?.closest('.fc-market');
-    const tile = drag.ghost && dragTarget(event), {uid,item} = drag;
-    suppressClick = !!drag.ghost; clearDrag();
-    if (sell) sellPiece(uid);
-    else if (tile) {
-     const slot = Number(tile.dataset.slot);
-     if (item) equipTo(rules.at(player(),slot),uid); else moveTo(uid,slot);
-    }
-    if (suppressClick) setTimeout(() => { suppressClick = false; },0);
+   dialog.addEventListener('lostpointercapture',event => {
+    // A touch starts with implicit capture on the pressed element. Its loss is expected when capture moves to the dialog.
+    if (event.target===dialog) endDrag(event);
    });
+   dialog.addEventListener('pointercancel',event => endDrag(event));
+   dialog.addEventListener('pointerup',event => endDrag(event,true));
    dialog.addEventListener('keydown',event => {
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || dialog.querySelector('.fc-overlay')) return;
     const command = {r:'roll',f:'xp',' ':'start',delete:'sell'}[event.key.toLowerCase()];
     if (!command || event.key===' ' && event.target.closest('button:focus-visible')) return;
+    if (command==='sell' && matchMedia('(pointer:coarse)').matches) return;
     event.preventDefault(); event.stopPropagation();
     if (command==='start' && ['result','draftResult'].includes(match?.phase)) handle('next');
     else handle(command);
