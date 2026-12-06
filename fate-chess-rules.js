@@ -48,6 +48,7 @@ function createFateChessRules(content) {
  const tiers = Array.from({length:6},(_,cost) => roster.filter(u => u.cost === cost));
  const startingPool = () => Object.fromEntries(roster.map(u => [u.id,copies[u.cost]]));
  const copyCount = star => 3 ** (star-1);
+ const placementReward = rank => Number.isInteger(rank) && rank>=1 && rank<=8 ? [15,10,7][rank-1] ?? 5 : 0;
  const value = piece => units[piece.id].cost === 1 ? copyCount(piece.star) : units[piece.id].cost*copyCount(piece.star)-(piece.star-1);
  const deployed = seat => seat.pieces.filter(piece => piece.slot < boardSize);
  const benched = seat => seat.pieces.filter(piece => piece.slot >= boardSize);
@@ -810,11 +811,14 @@ function createFateChessRules(content) {
   offer.takenBy = seatIndex;
   seat.inventory.push({uid:match.nextUid++,key:offer.key});
   d.picks.push({seat:seatIndex,slot,key:offer.key}); d.turn++;
-  if (d.turn === d.order.length) {
+  finishDraft(match);
+  return true;
+ }
+ function finishDraft(match) {
+  if (match.draft.turn === match.draft.order.length) {
    match.drafted.push(match.round);
    match.phase = 'draftResult';
   }
-  return true;
  }
  function draftAI(match,force=false) {
   if (match.phase !== 'draft') return false;
@@ -826,6 +830,39 @@ function createFateChessRules(content) {
   const priorities = available.map(offer => ({...offer,score:Math.max(1,...army.map(u => itemScore(u,gear[offer.key])))+rand(match)*1.5}));
   const best = priorities.sort((a,b) => b.score-a.score)[0];
   return draftPick(match,seatIndex,best.slot);
+ }
+ function eliminate(match,seat) {
+  if (seat.rank) return false;
+  seat.rank = match.seats.filter(s=>!s.rank).length;
+  seat.hp = 0;
+  for (const unit of seat.pieces) match.pool[unit.id] += copyCount(unit.star);
+  for (const id of seat.shop) if (id) match.pool[id]++;
+  seat.shop = [];
+  seat.routeWatches = [];
+  return true;
+ }
+ function finishRanks(match,roundEnded=false) {
+  const remaining = match.seats.filter(s=>!s.rank);
+  if (remaining.length>1 && !(roundEnded && match.round>=lastRound)) return false;
+  remaining.sort((a,b)=>b.hp-a.hp || deployed(b).length-deployed(a).length || a.i-b.i).forEach((seat,index)=>{ seat.rank=index+1; });
+  return true;
+ }
+ function settleRanks(match) {
+  for (const i of match.pendingEliminations || []) eliminate(match,match.seats[i]);
+  delete match.pendingEliminations;
+  return finishRanks(match,true);
+ }
+ function forfeit(match,seat) {
+  if (!eliminate(match,seat)) return false;
+  seat.forfeited = true;
+  if (match.phase==='draft') {
+   const index = match.draft.order.indexOf(seat.i);
+   if (index>=match.draft.turn) {
+    match.draft.order.splice(index,1);
+    finishDraft(match);
+   }
+  }
+  return true;
  }
  function start(match,bases,{humans=new Set([0]),records,allowEmpty=false}={}) {
   const player = match.seats[0];
@@ -880,19 +917,11 @@ function createFateChessRules(content) {
    settle(a,outcome.winner===0,outcome.winner===1,outcome.rightAlive,b);
    if (!ghost) settle(b,outcome.winner===1,outcome.winner===0,outcome.leftAlive,a);
   }
-  const eliminated = alive.filter(seat => seat.hp===0)
-   .sort((a,b) => standings.find(s => s.i===a.i).hp-standings.find(s => s.i===b.i).hp || b.i-a.i);
-  eliminated.forEach((seat,index) => {
-   seat.rank = alive.length-index;
-   for (const unit of seat.pieces) match.pool[unit.id] += copyCount(unit.star);
-   for (const id of seat.shop) if (id) match.pool[id]++;
-   seat.shop = [];
-  });
+  match.pendingEliminations = alive.filter(seat => seat.hp===0)
+   .sort((a,b) => standings.find(s => s.i===a.i).hp-standings.find(s => s.i===b.i).hp || b.i-a.i).map(seat=>seat.i);
+  if (!records) settleRanks(match);
   const survivors = alive.filter(seat => seat.hp>0);
-  if (survivors.length<=1 || match.round>=lastRound) {
-   survivors.sort((a,b) => b.hp-a.hp || deployed(b).length-deployed(a).length || a.i-b.i).forEach((seat,index) => { seat.rank = index+1; });
-  }
-  if (neutral(match.round) && match.round>=2 && !draftRounds.includes(match.round)) {
+  if (survivors.length>1 && match.round<lastRound && neutral(match.round) && match.round>=2 && !draftRounds.includes(match.round)) {
    for (const seat of survivors) {
     const available = Object.keys(relics).filter(key => !seat.relics.includes(key)), options = [];
     while (available.length && options.length<3) options.push(available.splice(Math.floor(rand(match)*available.length),1)[0]);
@@ -935,7 +964,7 @@ function createFateChessRules(content) {
  }
  return {width,height,boardSize,benchSize,gearLimit,lastRound,maxLevel,difficulties,tickMs,odds,costs,supply:copies,traits,relics,gear,items,materials,bosses,describe,roleNames,roster,units,ability,
   create,migrate,at,move,buy,sell,value,canBuy,reroll,purchaseXp,equip,unequip,setFocus,chooseFocus,autoDeploy,deployed,benched,traitCounts,traitRank,teamMods,stage,neutral,
-  profile,battlePower,battle,start,complete,advance,claim,practice,draftRounds,draftReady,startDraft,draftPick,draftAI,aiPrep,
+  profile,battlePower,battle,start,complete,advance,claim,practice,draftRounds,draftReady,startDraft,draftPick,draftAI,aiPrep,forfeit,finishRanks,settleRanks,placementReward,
   needed,canCraft,craft,craftAndEquip,gearChanges,gearRecommendations,recommend,oathStatus,nominate};
 }
 const FateChessRules = typeof module === 'object' && module.exports ? null :

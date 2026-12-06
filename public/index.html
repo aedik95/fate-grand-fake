@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko">
-<head><script>window.__FGF_PUBLIC__=true;window.__FGF_MATCH_URL__="https://fate-grand-fake-match.onrender.com";</script>
+<head><script>window.__FGF_PUBLIC__=true;window.__FGF_PUBLIC_TITLE__="Fate Grand Fake 0.1 BETA";window.__FGF_MATCH_URL__="https://fate-grand-fake-match.onrender.com";</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fate/Grand Fake · 페이트 그랜드 페이크 v3.50 Public</title>
+<title>Fate Grand Fake 0.1 BETA</title>
 <meta name="theme-color" content="#153650">
 <style>
 :root{--bg:#07111f;--panel:#0c1b2d;--panel2:#10243a;--line:#214866;--cyan:#55d9ff;--blue:#258cff;--text:#e5f5ff;--muted:#86a9c4;--gold:#f5cb75;--red:#ff7187;--green:#69e7ba}
@@ -612,7 +612,7 @@ body:has(.fc-dialog[open]){overflow:hidden}
 .fc-shell{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;height:100%;min-height:580px;max-width:1920px;margin-inline:auto;background:radial-gradient(ellipse at 48% 43%,#203b53 2%,#131c34 63%,#080d1c 99%)}
 .fc-header{display:grid;grid-template-columns:minmax(145px,1fr) minmax(0,2.3fr) minmax(245px,1fr);align-items:center;gap:clamp(7px,1.1vw,20px);padding:8px clamp(10px,1.55vw,28px);border-bottom:1px solid #6e6354;background:linear-gradient(100deg,#0a1222 0%,#14223a 48%,#0a1222);box-shadow:0 4px 24px #02050c74;z-index:4}
 .fc-wordmark{display:flex;align-items:center;gap:10px}.fc-wordmark>i{width:39px;height:39px;font-size:24px}
-.fc-wordmark h1{margin:0;font-size:clamp(16px,1.65vw,25px);line-height:1;color:#fff5e0;white-space:nowrap;letter-spacing:.05em}
+.fc-wordmark h1{margin:0;font-size:clamp(14px,1.45vw,22px);line-height:1.15;color:#fff5e0;word-break:keep-all;letter-spacing:.025em}
 .fc-stage-strip{display:grid;grid-template-columns:minmax(60px,auto) minmax(0,1fr) auto;align-items:center;gap:8px;min-height:46px;padding:4px 11px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);border:1px solid #6f6a62;background:linear-gradient(90deg,#272c41,#141d31 37%,#242740)}
 .fc-stage,.fc-header-hp{display:flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap}
 .fc-stage strong,.fc-header-hp strong{font:700 24px Georgia;color:var(--fc-gold);font-variant-numeric:tabular-nums}.fc-stage>span{font-size:11px;color:#dddaeb;font-weight:700}
@@ -628,6 +628,14 @@ body:has(.fc-dialog[open]){overflow:hidden}
 .fc-dialog .fc-settings-trigger{font-size:17px;line-height:1;color:#b9deeb}
 .fc-dialog .fc-primary{border:1px solid #f9d28b;border-radius:5px;padding:7px 13px;min-height:34px;background:linear-gradient(125deg,#ffdea3,#d49c5d);box-shadow:inset 0 1px 0 #fff4cc,0 0 20px #eab26531;color:#261b14;font-weight:800;font-size:13px;white-space:nowrap}
 .fc-dialog .fc-primary:hover:not(:disabled){background:linear-gradient(125deg,#fff3ce,#ebb47b);color:#221710}
+.fc-lobby-content .fc-lobby-balance{margin:.5rem 0 0;color:#fee2a7;font-size:14px}
+.fc-mode-grid button span small{display:block;margin-top:4px;color:#f5d696;font-size:11px}
+.fc-queue-clock{display:grid;justify-items:center;gap:4px;margin:10px auto 18px;color:#d0eaf0}
+.fc-queue-clock span{font-size:12px}.fc-queue-clock time{color:#f8e0a8;font:800 clamp(28px,7vmin,52px)/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.fc-queue-clock.urgent time{color:#ffb694}.fc-prize{color:#ffdb99;font-size:17px;font-weight:750}.fc-prize.pending{color:#ffae9f}
+.fc-dialog .fc-gear-lore{margin:.3rem 0;color:#ead9b7;font-size:13px;line-height:1.55;word-break:keep-all}
+.fc-dialog .fc-gear-effect{margin:.25rem 0;color:#a9d7ec;font-size:12px;line-height:1.4;font-weight:650}
+@media(orientation:landscape) and (max-height:460px){.fc-queue-clock{margin:5px auto 8px}.fc-queue-clock time{font-size:32px}}
 .fc-dialog button:disabled:not(.fc-tile):not(.fc-bench-slot):not(.fc-rank):not(.fc-draft-offer){opacity:.54}
 .fc-layout{min-height:0;display:grid;grid-template-columns:clamp(147px,14vw,246px) minmax(0,1fr) clamp(151px,14vw,234px);gap:clamp(8px,1.25vw,21px);padding:clamp(7px,1.3vw,18px);padding-top:10px}
 .fc-touch-rail{display:none}
@@ -791,7 +799,7 @@ body:has(.fc-dialog[open]){overflow:hidden}
 .fc-lobby-content{position:relative;padding:24px;isolation:isolate;text-shadow:0 3px 15px #0009}
 .fc-lobby-content::before{content:"";position:absolute;z-index:-1;inset:-35% -80%;background:radial-gradient(ellipse,#101630df,transparent 65%);pointer-events:none}
 .fc-lobby-mark{color:#ffe1a5;font:normal 45px Georgia;line-height:1.1;filter:drop-shadow(0 0 20px #fad17d85)}
-.fc-lobby-content>small{color:#dbdfef;font-size:12px;letter-spacing:.2em}.fc-lobby h1{margin:5px 0 4px;color:#fff1cd;font-size:clamp(45px,8.1vw,98px);line-height:1.15;letter-spacing:.06em;text-shadow:0 7px 24px #081421}
+.fc-lobby-content>small{color:#dbdfef;font-size:12px;letter-spacing:.2em}.fc-lobby h1{margin:5px 0 4px;color:#fff1cd;font-size:clamp(26px,4.6vw,56px);line-height:1.2;letter-spacing:.025em;word-break:keep-all;text-shadow:0 7px 24px #081421}
 .fc-lobby p{color:#dbe9f6;margin:0 0 16px;font-size:14px;letter-spacing:.04em}
 .fc-lobby-content>div:last-child{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
 
@@ -1405,11 +1413,13 @@ body:has(.fc-dialog[open]){overflow:hidden}
 
 
 
+
+
 <link rel="icon" type="image/png" href="assets/brand/grand-fake/icon-256.png">
 </head>
 <body class="opening-pending"><a class="skip-link" href="#main-content">본문으로 이동</a><div class="app">
 <header class="top">
-  <div class="brand brand-grand-fake-v32"><h1><img src="assets/brand/grand-fake/logo.webp" alt="Fate/Grand Fake · 페이트 그랜드 페이크" width="250" height="124"></h1><small>페이트 그랜드 페이크 · v3.50 Public</small></div>
+  <div class="brand brand-grand-fake-v32"><h1><img src="assets/brand/grand-fake/logo.webp" alt="Fate/Grand Fake · 페이트 그랜드 페이크" width="250" height="124"></h1><small>페이트 그랜드 페이크 · v3.51 Beta</small></div>
   <div class="status" aria-label="보유 재화">
     <div class="resource"><span class="resource-icon" aria-hidden="true">⬡</span><span class="resource-label">QUANTUM PIECE</span><b id="qp">120,000</b></div>
     <div class="resource"><span class="resource-icon" aria-hidden="true">✦</span><span class="resource-label">성정석</span><b id="sq">30</b></div>
@@ -1424,6 +1434,8 @@ body:has(.fc-dialog[open]){overflow:hidden}
  <label class="bgm-volume-label" data-bgm-control><span>음량</span><input id="bgmVolume" type="range" min="0" max="100" value="25" oninput="changeBgmVolume(this.value)" aria-label="BGM 음량"><output id="bgmVolumeValue" for="bgmVolume">25%</output></label>
  <audio id="bgmAudio" loop preload="none"></audio>
 </section>
+
+
 
 
 
@@ -4667,9 +4679,9 @@ const resultsBeforeV31=summonShowResultsV30;summonShowResultsV30=function(){if(s
 const closeSummonBeforeV31=closeSummonV30;closeSummonV30=function(){summonCinemaV30?.root.classList.remove('beast-summon-v31','beast-card-visible-v31');return closeSummonBeforeV31()};
 
 // Product branding only. Chaldea's in-world names and existing save keys stay compatible.
-const GRAND_FAKE_BRAND_V32={name:'Fate/Grand Fake',korean:'페이트 그랜드 페이크',version:'v3.50 Public',logo:'assets/brand/grand-fake/logo.webp',icon:'assets/brand/grand-fake/icon-256.png'};
+const GRAND_FAKE_BRAND_V32={name:'Fate/Grand Fake',korean:'페이트 그랜드 페이크',version:'v3.51 Beta',logo:'assets/brand/grand-fake/logo.webp',icon:'assets/brand/grand-fake/icon-256.png'};
 function applyGrandFakeBrandV32(){
- document.title=GRAND_FAKE_BRAND_V32.name+' · '+GRAND_FAKE_BRAND_V32.korean+' '+GRAND_FAKE_BRAND_V32.version;
+ document.title=window.__FGF_PUBLIC_TITLE__ || GRAND_FAKE_BRAND_V32.name+' · '+GRAND_FAKE_BRAND_V32.korean+' '+GRAND_FAKE_BRAND_V32.version;
  const root=storyRoot();
  if(!root?.classList.contains('title-screen'))return;
  root.classList.add('grand-fake-title-v32');
@@ -4678,7 +4690,7 @@ function applyGrandFakeBrandV32(){
  if(title){title.className='grand-fake-title-logo-v32';title.innerHTML='<img src="'+GRAND_FAKE_BRAND_V32.logo+'" alt="Fate/Grand Fake · 페이트 그랜드 페이크" width="1774" height="887" decoding="sync" fetchpriority="high">';}
  root.querySelector('.title-diamond')?.remove();
  const prelude=root.querySelector('.title-prelude');if(prelude)prelude.textContent='UNOFFICIAL FGO FAN GAME';
- const corner=root.querySelector('.title-corner');if(corner)corner.innerHTML='FATE/GRAND FAKE<br>PERSONAL TERMINAL / 001 · '+GRAND_FAKE_BRAND_V32.version;
+ const corner=root.querySelector('.title-corner');if(corner)corner.innerHTML='FATE/GRAND FAKE<br>'+escapeHtml(window.__FGF_PUBLIC_TITLE__ || 'PERSONAL TERMINAL / 001 · '+GRAND_FAKE_BRAND_V32.version);
  const footer=root.querySelector('.title-footer span');if(footer)footer.textContent='FATE/GRAND FAKE · UNOFFICIAL FAN GAME';
  const notice=root.querySelector('.title-footer>span:last-child');if(notice){notice.className='title-fan-notice-v34';notice.innerHTML='<span>이 게임은 팬게임으로, 원작의 권리자(들)와는 아무런 관계가 없습니다.</span> <span>이 게임은 개인이 취미로 제작한 비영리 팬게임입니다.</span>';}
 }
@@ -18923,23 +18935,23 @@ function createFateChessContent(catalog,lore,kits,costOf) {
   data.members = [];
  }
  const items = [
-  ['excalibur','엑스칼리버','아르토리아 펜드래곤','검격',{attack:14,power:14,cleave:17}],
-  ['avalon','아발론','아르토리아의 성검집','수호',{hp:11,restore:24}],
-  ['gaeBolg','게이 볼그','쿠 훌린','검격',{crit:15,penetration:14,hunter:14}],
-  ['rhoAias','로 아이아스','아이아스의 방패 · 에미야','수호',{armor:16,resist:13,shield:15}],
-  ['cybele','키벨레','메두사의 석화의 마안','술식',{mana:18,freeze:1.2}],
-  ['ruleBreaker','룰 브레이커','메데이아','술식',{magic:16,shred:10,breakShield:1}],
-  ['vimana','비마나','길가메시의 천공 비행선','기동',{speed:17,rush:2}],
-  ['vasavi','바사비 샤크티','카르나','술식',{power:25,burn:35}],
-  ['aegis','아이기스','그리스 신화의 신성 방패','수호',{armor:22,thorn:18}],
-  ['babylon','게이트 오브 바빌론','길가메시','술식',{mana:10,chain:74}],
-  ['balmung','발뭉','지크프리트','검격',{attack:12,cleave:30,focus:12}],
-  ['requiem','레퀴엠 포 데스','볼프강 아마데우스 모차르트','지원',{mana:16,shred:9,burn:20}],
-  ['camelot','로드 카멜롯','마슈 키리에라이트','수호',{resist:17,teamShield:10}],
-  ['barrel','블랙 배럴','마슈의 대형 마술병장','검격',{attack:12,hunter:25}],
-  ['failnaught','페일노트','트리스탄','기동',{speed:10,crit:8,flurry:41}],
-  ['kavacha','카바차 & 쿤달라','카르나의 황금 갑옷','수호',{hp:13,resist:13,guard:25}],
- ].map(([key,name,owner,type,mods],index) => ({key,name,owner,type,mods,index,description:describe(mods)}));
+  ['excalibur','엑스칼리버','별이 벼려 낸 성검. 기사왕이 검을 들어 올리자, 전장에서 스러진 이들이 끝내 놓지 않았던 소망이 한 줄기 빛으로 모였다.','검격',{attack:14,power:14,cleave:17}],
+  ['avalon','아발론','바다 건너 닿을 수 없는 요정향. 마지막 전투를 마친 왕이 칼을 거두면, 성검을 품은 검집은 그 먼 낙원의 문을 연다.','수호',{hp:11,restore:24}],
+  ['gaeBolg','게이 볼그','붉은 창끝이 움직이는 순간, 이미 심장은 꿰뚫려 있다. 얼스터의 맹견은 그 한 번의 찌르기로 싸움의 결말부터 정한다.','검격',{crit:15,penetration:14,hunter:14}],
+  ['rhoAias','로 아이아스','트로이의 해안에서 헥토르의 창을 받아낸 방벽. 투창이 꽂힐 때마다 꽃잎이 한 겹씩 지고, 최후의 한 겹이 방패 뒤의 목숨을 지킨다.','수호',{armor:16,resist:13,shield:15}],
+  ['cybele','키벨레','마안의 봉인이 풀리는 순간, 자줏빛 시선이 전장을 훑는다. 달아나려던 자들은 돌이 된 발보다 먼저 자신의 숨이 멎는 소리를 듣는다.','술식',{mana:18,freeze:1.2}],
+  ['ruleBreaker','룰 브레이커','마녀가 칼끝을 대는 것만으로 맹세와 술식이 풀려난다. 몇 겹의 결계를 세운 마술사도 자신이 맺은 계약이 무너지는 순간만큼은 붙잡을 수 없다.','술식',{magic:16,shred:10,breakShield:1}],
+  ['vimana','비마나','황금의 왕좌가 날개를 펴자, 닿을 수 없던 하늘마저 왕의 뜰이 된다. 지상에서 올려다보면 가장 먼저 보이는 것은 새벽빛처럼 번지는 금빛 항적이다.','기동',{speed:17,rush:2}],
+  ['vasavi','바사비 샤크티','태양신의 아들이 황금 갑옷을 바쳐 얻은 단 한 번의 창. 신들의 왕이 내린 번개가 창끝에 모이면, 그 일격을 가로막을 신마저 사라진다.','술식',{power:25,burn:35}],
+  ['aegis','아이기스','올림포스의 전장을 가른 방패. 아테나가 그것을 들어 올리자, 방패의 위광을 올려다본 군세에서 먼저 흔들린 것은 창끝이었다.','수호',{armor:22,thorn:18}],
+  ['babylon','게이트 오브 바빌론','우루크의 왕이 모은 보물이 잠든 황금의 문. 왕이 손을 들어 보물고를 열자, 후세에 전설이 될 무장들이 일제히 전장을 조준한다.','술식',{mana:10,chain:74}],
+  ['balmung','발뭉','사룡의 목을 벤 검에 쌓인 황혼의 마력. 지크프리트가 칼자루를 고쳐 쥐자, 지평선을 쓸고 간 빛 위로 용의 날개가 떨어진다.','검격',{attack:12,cleave:30,focus:12}],
+  ['requiem','레퀴엠 포 데스','천재가 끝내 마침표를 찍지 못한 진혼곡. 아마데우스가 두 손을 펼치면, 숨죽인 전장에 죽은 자들을 위한 마지막 연주가 시작된다.','지원',{mana:16,shred:9,burn:20}],
+  ['camelot','로드 카멜롯','어린 기사가 지켜 내기로 한 사람들 앞에 흰 성벽이 솟는다. 마슈가 방패를 든 한, 원탁이 지켜 온 이상은 한 걸음도 물러서지 않는다.','수호',{resist:17,teamShield:10}],
+  ['barrel','블랙 배럴','별처럼 오래 산 존재에게도 남은 시간은 있다. 그 종말을 재어 탄환에 싣는 순간, 영원을 자처하던 것에도 처음으로 끝이 생긴다.','검격',{attack:12,hunter:25}],
+  ['failnaught','페일노트','슬픔의 기사가 현을 한 줄 뜯는다. 바람이 보이지 않는 화살이 되어 지나가고, 상대는 현의 울림이 잦아들기도 전에 맞는다.','기동',{speed:10,crit:8,flurry:41}],
+  ['kavacha','카바차 & 쿤달라','태양의 아들과 함께 태어난 황금의 무장. 카르나가 스스로 벗어 건네기 전까지, 그 빛은 자애로운 햇살이 닿듯 몸에서 한순간도 떨어지지 않았다.','수호',{hp:13,resist:13,guard:25}],
+ ].map(([key,name,flavor,type,mods],index) => ({key,name,flavor,type,mods,index,description:describe(mods)}));
  const gear = Object.fromEntries(items.map(item => [item.key,item]));
  const materials = Object.fromEntries([
   ['obsidian','흑요예인'],['grease','흑수지'],['fang','용의 송곳니'],
@@ -19232,6 +19244,7 @@ function createFateChessRules(content) {
  const tiers = Array.from({length:6},(_,cost) => roster.filter(u => u.cost === cost));
  const startingPool = () => Object.fromEntries(roster.map(u => [u.id,copies[u.cost]]));
  const copyCount = star => 3 ** (star-1);
+ const placementReward = rank => Number.isInteger(rank) && rank>=1 && rank<=8 ? [15,10,7][rank-1] ?? 5 : 0;
  const value = piece => units[piece.id].cost === 1 ? copyCount(piece.star) : units[piece.id].cost*copyCount(piece.star)-(piece.star-1);
  const deployed = seat => seat.pieces.filter(piece => piece.slot < boardSize);
  const benched = seat => seat.pieces.filter(piece => piece.slot >= boardSize);
@@ -19994,11 +20007,14 @@ function createFateChessRules(content) {
   offer.takenBy = seatIndex;
   seat.inventory.push({uid:match.nextUid++,key:offer.key});
   d.picks.push({seat:seatIndex,slot,key:offer.key}); d.turn++;
-  if (d.turn === d.order.length) {
+  finishDraft(match);
+  return true;
+ }
+ function finishDraft(match) {
+  if (match.draft.turn === match.draft.order.length) {
    match.drafted.push(match.round);
    match.phase = 'draftResult';
   }
-  return true;
  }
  function draftAI(match,force=false) {
   if (match.phase !== 'draft') return false;
@@ -20010,6 +20026,39 @@ function createFateChessRules(content) {
   const priorities = available.map(offer => ({...offer,score:Math.max(1,...army.map(u => itemScore(u,gear[offer.key])))+rand(match)*1.5}));
   const best = priorities.sort((a,b) => b.score-a.score)[0];
   return draftPick(match,seatIndex,best.slot);
+ }
+ function eliminate(match,seat) {
+  if (seat.rank) return false;
+  seat.rank = match.seats.filter(s=>!s.rank).length;
+  seat.hp = 0;
+  for (const unit of seat.pieces) match.pool[unit.id] += copyCount(unit.star);
+  for (const id of seat.shop) if (id) match.pool[id]++;
+  seat.shop = [];
+  seat.routeWatches = [];
+  return true;
+ }
+ function finishRanks(match,roundEnded=false) {
+  const remaining = match.seats.filter(s=>!s.rank);
+  if (remaining.length>1 && !(roundEnded && match.round>=lastRound)) return false;
+  remaining.sort((a,b)=>b.hp-a.hp || deployed(b).length-deployed(a).length || a.i-b.i).forEach((seat,index)=>{ seat.rank=index+1; });
+  return true;
+ }
+ function settleRanks(match) {
+  for (const i of match.pendingEliminations || []) eliminate(match,match.seats[i]);
+  delete match.pendingEliminations;
+  return finishRanks(match,true);
+ }
+ function forfeit(match,seat) {
+  if (!eliminate(match,seat)) return false;
+  seat.forfeited = true;
+  if (match.phase==='draft') {
+   const index = match.draft.order.indexOf(seat.i);
+   if (index>=match.draft.turn) {
+    match.draft.order.splice(index,1);
+    finishDraft(match);
+   }
+  }
+  return true;
  }
  function start(match,bases,{humans=new Set([0]),records,allowEmpty=false}={}) {
   const player = match.seats[0];
@@ -20064,19 +20113,11 @@ function createFateChessRules(content) {
    settle(a,outcome.winner===0,outcome.winner===1,outcome.rightAlive,b);
    if (!ghost) settle(b,outcome.winner===1,outcome.winner===0,outcome.leftAlive,a);
   }
-  const eliminated = alive.filter(seat => seat.hp===0)
-   .sort((a,b) => standings.find(s => s.i===a.i).hp-standings.find(s => s.i===b.i).hp || b.i-a.i);
-  eliminated.forEach((seat,index) => {
-   seat.rank = alive.length-index;
-   for (const unit of seat.pieces) match.pool[unit.id] += copyCount(unit.star);
-   for (const id of seat.shop) if (id) match.pool[id]++;
-   seat.shop = [];
-  });
+  match.pendingEliminations = alive.filter(seat => seat.hp===0)
+   .sort((a,b) => standings.find(s => s.i===a.i).hp-standings.find(s => s.i===b.i).hp || b.i-a.i).map(seat=>seat.i);
+  if (!records) settleRanks(match);
   const survivors = alive.filter(seat => seat.hp>0);
-  if (survivors.length<=1 || match.round>=lastRound) {
-   survivors.sort((a,b) => b.hp-a.hp || deployed(b).length-deployed(a).length || a.i-b.i).forEach((seat,index) => { seat.rank = index+1; });
-  }
-  if (neutral(match.round) && match.round>=2 && !draftRounds.includes(match.round)) {
+  if (survivors.length>1 && match.round<lastRound && neutral(match.round) && match.round>=2 && !draftRounds.includes(match.round)) {
    for (const seat of survivors) {
     const available = Object.keys(relics).filter(key => !seat.relics.includes(key)), options = [];
     while (available.length && options.length<3) options.push(available.splice(Math.floor(rand(match)*available.length),1)[0]);
@@ -20119,7 +20160,7 @@ function createFateChessRules(content) {
  }
  return {width,height,boardSize,benchSize,gearLimit,lastRound,maxLevel,difficulties,tickMs,odds,costs,supply:copies,traits,relics,gear,items,materials,bosses,describe,roleNames,roster,units,ability,
   create,migrate,at,move,buy,sell,value,canBuy,reroll,purchaseXp,equip,unequip,setFocus,chooseFocus,autoDeploy,deployed,benched,traitCounts,traitRank,teamMods,stage,neutral,
-  profile,battlePower,battle,start,complete,advance,claim,practice,draftRounds,draftReady,startDraft,draftPick,draftAI,aiPrep,
+  profile,battlePower,battle,start,complete,advance,claim,practice,draftRounds,draftReady,startDraft,draftPick,draftAI,aiPrep,forfeit,finishRanks,settleRanks,placementReward,
   needed,canCraft,craft,craftAndEquip,gearChanges,gearRecommendations,recommend,oathStatus,nominate};
 }
 const FateChessRules = typeof module === 'object' && module.exports ? null :
@@ -20723,14 +20764,66 @@ const FateChessMusic = (() => {
  return {options,trackFor,play,stop};
 })();
 
+const FateChessRewards = (() => {
+ const prefix = 'chaldea_fate_chess_credit_';
+ const tutorial = {id:'tutorial',sq:10};
+ const validId = /^(?:tutorial|(?:solo|online)_[\w-]{16,60})$/;
+
+ function credits() {
+  const earned = [];
+  for (let i=0;i<localStorage.length;i++) {
+   const key = localStorage.key(i);
+   if (!key?.startsWith(prefix)) continue;
+   const id = key.slice(prefix.length), sq = Number(localStorage.getItem(key));
+   if (validId.test(id) && (id==='tutorial' ? sq===tutorial.sq : [5,7,10,15].includes(sq))) earned.push({id,sq});
+  }
+  return earned;
+ }
+ function unclaimed(profile) {
+  const known = new Set(Array.isArray(profile?.fateChessRewardIds) ? profile.fateChessRewardIds : []);
+  return credits().filter(({id})=>!known.has(id));
+ }
+ function sync() {
+  if (typeof state==='undefined' || !state) return;
+  let pending;
+  try { pending = unclaimed(state); } catch { return; }
+  if (!pending.length) return;
+  const previous = {sq:state.sq,fateChessRewardIds:state.fateChessRewardIds};
+  state.sq += pending.reduce((sum,reward)=>sum+reward.sq,0);
+  state.fateChessRewardIds = [...(Array.isArray(previous.fateChessRewardIds) ? previous.fateChessRewardIds : []),...pending.map(reward=>reward.id)];
+  try { save(); } catch { Object.assign(state,previous); }
+ }
+ function collect(reward) {
+  if (!reward || !validId.test(reward.id) || (reward.id==='tutorial' ? reward.sq!==tutorial.sq : ![5,7,10,15].includes(reward.sq))) return false;
+  const key = prefix+reward.id;
+  try {
+   if (!localStorage.getItem(key)) localStorage.setItem(key,String(reward.sq));
+   sync();
+   return true;
+  } catch { return false; }
+ }
+ function wallet() {
+  try {
+   const profile = typeof state!=='undefined' ? state : JSON.parse(localStorage.getItem('chal_mvp_save') || 'null');
+   return (profile?.sq ?? 30) + unclaimed(profile).reduce((sum,reward)=>sum+reward.sq,0);
+  } catch { return null; }
+ }
+ function tutorialClaimed() {
+  try {
+   const profile = typeof state!=='undefined' ? state : JSON.parse(localStorage.getItem('chal_mvp_save') || 'null');
+   return !!localStorage.getItem(prefix+tutorial.id) || profile?.fateChessRewardIds?.includes(tutorial.id);
+  } catch { return false; }
+ }
+ window.addEventListener('storage',event=>{ if (event.key?.startsWith(prefix)) sync(); });
+ return {tutorial,collect,sync,wallet,tutorialClaimed};
+})();
+
 const FateChessOnline = (() => {
- const endpointKey = 'fgf_chess_server', tokenKey = 'fgf_chess_session';
+ const exitPrefix = 'chaldea_fate_chess_exit_';
+ const connectMs = 90000;
  const serviceConfig = 'https://raw.githubusercontent.com/aedik95/fate-grand-fake/main/public/matchmaking.json';
  const version = GRAND_FAKE_BRAND_V32.version.match(/v([0-9.]+)/)[1];
  let connection, token, timer, busy = false, callback, onError, generation = 0;
- const read = key => {
-  try { return localStorage.getItem(key); } catch { return null; }
- };
  const save = (key,value) => {
   try { if (value) localStorage.setItem(key,value); else localStorage.removeItem(key); } catch {}
  };
@@ -20742,7 +20835,7 @@ const FateChessOnline = (() => {
   }
   return url.origin;
  }
- const resumable = () => !!read(tokenKey);
+ const remaining = (deadline,max) => Math.max(1,Math.min(max,deadline-Date.now()));
  async function address() {
   if (document.documentElement.hasAttribute('data-fc-standalone') && location.hostname!=='chaldea.game' && /^https?:$/.test(location.protocol)) return normalize(location.origin);
   if (window.__FGF_MATCH_URL__) return normalize(window.__FGF_MATCH_URL__);
@@ -20752,29 +20845,28 @@ const FateChessOnline = (() => {
   } catch {}
   throw Error('현재 온라인 매칭 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
  }
- async function waitForServer(host,active) {
-  const expires = Date.now()+90000;
+ async function waitForServer(host,active,expires) {
   while (active===generation && Date.now()<expires) {
    let health;
    try {
-    const response = await fetch(host+'/health',{signal:AbortSignal.timeout(7500),cache:'no-store'});
+    const response = await fetch(host+'/health',{signal:AbortSignal.timeout(remaining(expires,7500)),cache:'no-store'});
     if (response.ok) health = await response.json();
    } catch {}
    if (health?.status==='ok') {
-    if (health.version!==version) throw Error('새 버전이 필요해요. Windows는 앱을 다시 실행하고, 브라우저는 새로고침해 주세요.');
+    if (health.version!==version) throw Error('선배, 새 버전으로 와 주세요. Windows는 게임을 다시 열고, 브라우저는 새로고침하면 돼요.');
     return active===generation;
    }
-   await new Promise(resolve=>setTimeout(resolve,1000));
+   await new Promise(resolve=>setTimeout(resolve,remaining(expires,1000)));
   }
   if (active!==generation) return false;
-  throw Error('서버가 응답하지 않아요. 잠시 뒤 다시 매칭해 주세요.');
+  throw Error('선배, 연결 시간이 다 됐어요. 잠깐 쉬었다가 다시 눌러 주세요.');
  }
- async function send(method,route,data,host=connection,session=token) {
+ async function send(method,route,data,host=connection,session=token,timeout=6500) {
   const headers = {'Accept':'application/json'};
   if (session) headers.Authorization = 'Bearer '+session;
   if (data) headers['Content-Type'] = 'application/json';
   const result = await fetch(host+'/api/chess/'+route,{method,headers,body:data&&JSON.stringify(data),
-   signal:AbortSignal.timeout(6500),cache:'no-store'});
+   signal:AbortSignal.timeout(timeout),cache:'no-store'});
   const reply = await result.json();
   if (!result.ok) {
    const error = Error(reply.error || '멀티플레이 연결을 확인해 주세요.');
@@ -20799,7 +20891,7 @@ const FateChessOnline = (() => {
     if (generation===active) callback(reply);
    } catch (error) {
     if (generation===active) {
-     if (error.status===410) { token = null; save(tokenKey,''); }
+     if (error.status===410) token = null;
      onError?.(error);
     }
    } finally {
@@ -20807,27 +20899,24 @@ const FateChessOnline = (() => {
    }
   },1000);
  }
- async function connect(name,resume,update,error) {
+ async function connect(name,deadline,update,error) {
   suspend();
   const active = generation;
   busy = true;
   try {
    const host = await address();
-   if (generation!==active || !await waitForServer(host,active)) return;
+   if (generation!==active || !await waitForServer(host,active,deadline)) return;
    connection = host;
-   token = resume && read(endpointKey)===connection ? read(tokenKey) : null;
-   const reply = token ? await send('GET','state') : await send('POST','queue',{name,version});
+   const reply = await send('POST','queue',{name,version},host,null,remaining(deadline,6500));
    if (generation!==active) {
     if (reply.key) send('POST','leave',{},host,reply.key).catch(() => {});
     return;
    }
-   if (reply.key) token = reply.key;
-   save(tokenKey,token); save(endpointKey,connection);
+   token = reply.key;
    callback = update; onError = error;
    callback(reply);
   } catch (failure) {
    if (generation!==active) return;
-   if (failure.status===410) save(tokenKey,'');
    throw failure;
   } finally {
    if (generation===active) { busy = false; poll(); }
@@ -20847,13 +20936,37 @@ const FateChessOnline = (() => {
    return null;
   } finally { if (generation===active) { busy = false; poll(); } }
  }
- async function leave() {
+ function abandon(host,session) {
+  save(exitPrefix+session,host);
+  navigator.sendBeacon?.(host+'/api/chess/leave',JSON.stringify({key:session}));
+ }
+ function pageExit() {
   suspend();
   const session = token;
-  token = null; save(tokenKey,'');
-  try { if (session) await send('POST','leave',{},connection,session); } catch {}
+  token = null;
+  if (session) abandon(connection,session);
  }
- return {resumable,connect,action,leave,suspend};
+ async function leave() {
+  suspend();
+  const session = token, host = connection;
+  token = null;
+  if (!session) return null;
+  try { return (await send('POST','leave',{},host,session,2200)).result; }
+  catch { abandon(host,session); return null; }
+ }
+ async function collectExits() {
+  try {
+   const keys = Object.keys(localStorage).filter(key=>key.startsWith(exitPrefix));
+   for (const key of keys) {
+    const host = normalize(localStorage.getItem(key)), session = key.slice(exitPrefix.length);
+    if (!/^[\w-]{32}$/.test(session)) { save(key,null); continue; }
+    const {result} = await send('POST','leave',{},host,session,2200);
+    if (!result || FateChessRewards.collect(result)) save(key,null);
+   }
+  } catch {}
+ }
+ window.addEventListener('pagehide',pageExit);
+ return {connectMs,connect,action,leave,suspend,collectExits};
 })();
 
 const FATE_CHESS_GUIDE = [
@@ -20876,8 +20989,9 @@ const FATE_CHESS_GUIDE = [
 ];
 
 const FateChess = (() => {
- const rules = FateChessRules, key = 'chaldea_fate_chess_v4', watchKey = 'chaldea_fate_chess_watches', boardSize = rules.boardSize;
- const gameName = '페토체스 (가명)', bases = SPIRIT_ORIGIN_BASES;
+ const rules = FateChessRules, key = 'chaldea_fate_chess_v4', watchKey = 'chaldea_fate_chess_watches', factionKey = 'chaldea_fate_chess_faction', boardSize = rules.boardSize;
+ const gameName = '영자 가상 전장・시뮬라크라(가칭)', bases = SPIRIT_ORIGIN_BASES;
+ const gameWordmark = gameName.replace('・','・<wbr>').replace('(가칭)','<small>(가칭)</small>');
  const difficultyCards = [
   ['basic','assets/fate-chess/guide-baobhan-v350.webp','바반 시 난이도','허접~♥'],
   ['normal','assets/fate-chess/guide-davinci-v350.webp','다 빈치 난이도','에에? 이길 수 있으려나~?'],
@@ -20887,14 +21001,16 @@ const FateChess = (() => {
  const insignia = ['✧','♜','⚜','⟡','✛','☽','◇','✹'];
  const portraits = {};
  let match, dialog, selected = null, selectedGear = null, activeBond = '', scout = 0, draftChoice = null, draftTimer, draftArrival = false;
- let playback = null, rate = 1, paused = false, drag = null, suppressClick = false, messageTimer, noticeText = '', storageError = false;
+ let playback = null, paused = false, drag = null, suppressClick = false, messageTimer, noticeText = '', storageError = false;
  let catalogKey = '', catalogQuery = '', catalogCosts = new Set(), catalogPage = 0, catalogUnit = null, catalogPrimary = false;
  let watches = {bonds:[],gear:[]}, workshopItem = null, trackedOnly = false, forgeCollapsed = false;
  let tooltipAnchor = null, modalReturn = null;
  let solo, mode = 'menu', lesson = -1, countdown, remote = null, remoteOffset = 0, connectionError = '';
+ let connectDeadline = 0, exitDestination = '', leaving = false, factionName = '';
  let fusionUid = null, sideView = 'army';
  let settlement = '', settlementTimer;
  try {
+  factionName = localStorage.getItem(factionKey) || '';
   const saved = JSON.parse(localStorage.getItem(key) || 'null');
   const older = localStorage.getItem('chaldea_fate_chess_v3') || localStorage.getItem('chaldea_fate_chess_v2') || localStorage.getItem('chaldea_fate_chess_v1');
   if (saved?.version === 4 && saved.seats?.length === 8) match = saved;
@@ -20927,6 +21043,8 @@ const FateChess = (() => {
  const signedPoints = n => n>0 ? '+'+points(n) : n<0 ? '−'+points(-n) : '±0';
  const power = seat => points(rules.battlePower(seat,SPIRIT_ORIGIN_BASES));
  const byAffiliation = (a,b) => Number(b[1].origin)-Number(a[1].origin) || a[1].label.localeCompare(b[1].label,'ko');
+ const activeOnlineMatch = () => mode==='online' && !!match && match.phase!=='finish';
+ const soloRewardId = () => 'solo_'+crypto.randomUUID();
  function portrait(id) {
   const path = PORTRAIT_THUMBNAILS[id];
   return portraits[id] ??= path && /^(?:assets\/|data:image\/)/.test(path) ?
@@ -20939,6 +21057,9 @@ const FateChess = (() => {
  function materialIcon(id) {
   const m = rules.materials[id];
   return `<i class="fc-material" style="--mx:${(m.index%3)*50}%;--my:${Math.floor(m.index/3)*50}%" aria-hidden="true"></i>`;
+ }
+ function gearDescription(item) {
+  return `<p class="fc-gear-lore">${text(item.flavor)}</p><p class="fc-gear-effect">${text(item.description)}</p>`;
  }
  function lootIcons(list=[]) {
   const counts = {};
@@ -21012,9 +21133,9 @@ const FateChess = (() => {
  function header() {
   const s = player();
   const hp = fightActive() ? match.fight.standings.find(u => u.i===0).hp : s.hp;
-  return `<header class="fc-header"><div class="fc-wordmark"><i>✧</i><h1>페토체스 <small>(가명)</small></h1></div>
+  return `<header class="fc-header"><div class="fc-wordmark"><i>✧</i><h1>${gameWordmark}</h1></div>
    <div class="fc-stage-strip"><div class="fc-stage"><strong>${rules.stage(match.round)}</strong><span>${phaseName()}</span></div>${timeline()}<div class="fc-header-hp" title="진영 내구"><i>♥</i><strong>${hp}</strong></div></div>
-   <nav class="fc-header-actions" aria-label="전장 메뉴"><button data-fc="catalog">영기 도감</button><button data-fc="help">규칙</button><button data-fc="${match.phase==='finish'?'finish':mode==='single'?'restart':'menu'}">${match.phase==='finish'?'결과':mode==='single'?'새 판':'메뉴'}</button>${settingsButton()}<button data-fc="close" aria-label="페토체스 나가기">×</button></nav></header>`;
+   <nav class="fc-header-actions" aria-label="전장 메뉴"><button data-fc="catalog">영기 도감</button><button data-fc="help">규칙</button><button data-fc="${match.phase==='finish'?'finish':mode==='single'?'restart':'menu'}">${match.phase==='finish'?'결과':mode==='single'?'새 판':'메뉴'}</button>${settingsButton()}<button data-fc="close" aria-label="시뮬라크라 나가기">×</button></nav></header>`;
  }
  function bondInfo(key,counts) {
   const t = rules.traits[key], n = counts[key] || 0;
@@ -21041,26 +21162,25 @@ const FateChess = (() => {
  }
  function bonds(seat) {
   const counts = rules.traitCounts(rules.deployed(seat));
-  const rows = Object.entries(counts).sort((a,b) => Number(rules.traits[b[0]].origin)-Number(rules.traits[a[0]].origin) ||
-   rules.traitRank(b[0],b[1])-rules.traitRank(a[0],a[1]) || b[1]-a[1] || a[0].localeCompare(b[0]));
+  const rows = Object.entries(counts).map(([key,n])=>({key,n,trait:rules.traits[key],rank:rules.traitRank(key,n)})).sort((a,b)=>
+   Number(b.rank>0)-Number(a.rank>0) || Number(b.trait.origin)-Number(a.trait.origin) || b.rank-a.rank || b.n-a.n || a.key.localeCompare(b.key));
   const oath = rules.oathStatus(seat), watchCount = trackedBonds().length;
   return `<aside class="fc-left" id="fc-bond-side" aria-label="진형 유대"><section class="fc-bond-panel"><header><h2>유대</h2><button data-fc="tracking" title="상점에서 찾을 유대를 선택">☆ 추적${watchCount?' '+watchCount:''}</button></header>
    <div class="fc-strategy"><button data-fc="oath" class="fc-oath-trigger ${oath.uid?'active':''}" data-oath-tip><b>✦ 관위대관</b><small>활성 소속 <strong>${Math.min(2,oath.origins.length)}/2</strong></small></button>${spendable()?'<button data-fc="recommend" title="현재 진형에서 발전시킬 유대">추천 루트</button>':''}</div>
-   <div class="fc-bond-list">${rows.map(([key,n]) => {
-    const t = rules.traits[key], rank = rules.traitRank(key,n);
+   <div class="fc-bond-list">${rows.map(({key,n,trait:t,rank}) => {
     return `<button class="fc-bond-row ${t.origin?'origin':''} ${rank?'active':''} ${activeBond===key?'selected':''}" data-fc="bond" data-key="${key}" style="--trait:${t.color}" aria-expanded="${activeBond===key}"><i>${t.icon}</i><span><b>${t.label}</b><small>${t.steps.map(step => `<em class="${step<=n?'on':''}">${step}</em>`).join('<span>·</span>')}</small></span><strong>${n}</strong></button>`;
-   }).join('') || '<p class="fc-muted">서번트를 출전시키시면<br>발동할 수 있는 유대를 보여 드려요.</p>'}</div>
+   }).join('') || '<p class="fc-muted">선배, 서번트를 올려 보세요. 어떤 유대가 이어지는지 바로 보여 드릴게요.</p>'}</div>
   </section>${activeBond ? bondInfo(activeBond,counts) : ''}${inspector(seat,counts)}</aside>`;
  }
  function standings() {
   const before = fightActive() ? match.fight.standings : null;
   const seats = match.seats.map(s => {
    const old = before?.find(v => v.i===s.i);
-   return old ? {...s,hp:old.hp,rank:null} : s;
+   return old && !s.forfeited ? {...s,hp:old.hp,rank:null} : s;
   }).sort((a,b) => a.rank && b.rank ? a.rank-b.rank : Number(!!a.rank)-Number(!!b.rank) || b.hp-a.hp || a.i-b.i);
   const history = fightActive() ? match.history.slice(0,-1) : match.history;
   return `<aside class="fc-right" id="fc-army-side" aria-label="진영 현황">${forgeNotice()}<section class="fc-standings"><header><h2>진영 현황</h2><small>${seats.filter(s => s.hp>0).length} / 8</small></header><div class="fc-ranks">${seats.map((s,i) =>
-   `<button class="fc-rank ${s.i===0?'own':''} ${s.i===scout?'viewing':''} ${!s.hp?'out':''}" data-fc="scout" data-i="${s.i}" ${fightActive()||drafting()?'disabled':''} title="${text(s.name)} 진형 보기"><small>${s.rank ?? i+1}</small><i>${insignia[s.i]}</i><span><b>${text(s.name)}</b><em><u style="width:${s.hp}%"></u></em></span><strong>${s.hp}</strong></button>`).join('')}</div></section>
+   `<button class="fc-rank ${s.i===0?'own':''} ${s.i===scout?'viewing':''} ${!s.hp?'out':''}" data-fc="scout" data-i="${s.i}" ${fightActive()||drafting()?'disabled':''} title="${escapeAttr(s.name+(s.bot?' · BB짱이 조종 중':'')+' 진형 보기')}"><small>${s.rank ?? i+1}</small><i>${insignia[s.i]}</i><span><b>${text(s.name)}</b><em><u style="width:${s.hp}%"></u></em></span><strong>${s.forfeited?'기권':s.hp}</strong></button>`).join('')}</div></section>
    ${!drafting() ? inventory(match.seats[scout]) : ''}
    ${history.length ? `<section class="fc-recent"><h2>최근 교전</h2>${history.slice(-3).reverse().map(h => `<p><small>${rules.stage(h.round)}</small><span>${text(h.foe)}</span><b class="${h.win?'win':h.loss?'lose':''}">${h.win?'승':h.loss?'패':'무'}${h.damage?' −'+h.damage:''}</b></p>`).join('')}</section>` : ''}</aside>`;
  }
@@ -21088,7 +21208,7 @@ const FateChess = (() => {
     const def = rules.gear[item.key];
     return `<button class="${item.uid===selectedGear?'selected':''} ${watches.gear.includes(item.key)?'tracked':''}" data-fc="gear" data-i="${item.uid}" data-gear="${item.uid}" data-gear-tip="${item.key}" aria-label="${escapeAttr(def.name)}">${gearIcon(item.key)}${watches.gear.includes(item.key)?'<i class="fc-watch-star">★</i>':''}</button>`;
    }).join('') || '<p class="fc-muted">보구 공방이나 회랑에서 장비를 챙겨 보세요.</p>'}</div>
-   ${def ? `<div class="fc-gear-info"><b>${def.name}</b><small>${def.owner}</small><p>${def.description}</p>${gearFaces(gearCandidates(seat,def.key))}${spendable()?'<small>대상 서번트를 눌러 장착</small>':''}</div>` : ''}
+   ${def ? `<div class="fc-gear-info"><b>${def.name}</b>${gearDescription(def)}${gearFaces(gearCandidates(seat,def.key))}${spendable()?'<small>마음에 드는 서번트를 누르면 바로 장착해 드릴게요.</small>':''}</div>` : ''}
    ${seat.relics.length ? `<div class="fc-relic-strip">${seat.relics.map(key => `<span title="${text(rules.relics[key][0]+' · '+rules.relics[key][2])}">${rules.relics[key][1]}</span>`).join('')}</div>` : ''}</section>`;
  }
  function unitView(piece,enemy=false,live=false) {
@@ -21147,7 +21267,7 @@ const FateChess = (() => {
     <div class="fc-draft-pilots lower">${pilots(d.order.slice(Math.ceil(d.order.length/2)))}</div>
    </div>
    <div class="fc-draft-bottom">
-    ${def ? `<div class="fc-draft-preview">${gearIcon(def.key)}<div><b>${def.name} <small>${def.owner}</small></b><p>${def.description}</p></div></div>`
+    ${def ? `<div class="fc-draft-preview">${gearIcon(def.key)}<div><b>${def.name}</b>${gearDescription(def)}</div></div>`
      : `<p>${ownPick ? rules.gear[ownPick.key].name+' 획득' : '내구가 낮은 진영부터 장비 하나를 고릅니다.'}</p>`}
     ${turn===0 ? `<button class="fc-primary" data-fc="pick" ${!selectedOffer||selectedOffer.takenBy!==null?'disabled':''}>장비 확정</button>` : ''}
    </div></div></main>`;
@@ -21188,7 +21308,6 @@ const FateChess = (() => {
  function combatStrip() {
   const last = match.history.at(-1);
   if (fightActive()) return `<div class="fc-controls"><div class="fc-battle-status"><b data-fc-timer>00.0</b><span>${remote?.ready?'다른 진영 대기':'자동 교전'}</span></div><div class="fc-controls-right">
-   ${[1,2,4].map(n => `<button data-fc="speed" data-i="${n}" aria-pressed="${rate===n}">${n}×</button>`).join('')}
    <button data-fc="pause">${paused?'재생':'일시정지'}</button><button data-fc="skip">결과 보기</button></div></div>`;
   if (match.phase==='draft' || match.phase==='draftResult') return `<div class="fc-controls"><div class="fc-battle-status"><span>보구 선택 ${match.draft.turn} / ${match.draft.order.length}</span></div>
    ${match.phase==='draftResult' ? `<button class="fc-primary" data-fc="next" ${remote?.ready?'disabled':''}>다음 라운드 →</button>` : ''}</div>`;
@@ -21233,15 +21352,14 @@ const FateChess = (() => {
   scheduleDraft();
  }
  function help() {
-  modal(`<h2>BB쨩의 작전 안내</h2><div class="fc-help">
-   <p><b>영기 소환</b> 선배, 카드의 1~5성은 소환 비용이에요. 같은 영기를 같은 강화 단계로 세 기 모으면 제가 다음 단계로 합쳐 드릴게요.</p>
-   <p><b>전개</b> 서번트를 끌어 빈 칸에 두세요. 상점에 놓으면 매각되고, 자동 배치는 장비와 유대까지 계산해서 출전 서번트를 골라요.</p>
-   <p><b>유대</b> 같은 유대의 서로 다른 영기를 출전시켜 주세요. 촉매를 지정해 두면 상점 첫 칸에서 원하는 유대를 노릴 수 있답니다.</p>
-   <p><b>골드·시간</b> 10G마다 이자 1G, 최대 5G예요. 갱신은 2G, 경험치 4는 4G. 편성 60초, 결산 15초니까 천천히 고민하셔도 그 안에는 돌아오셔야 해요, 선배.</p>
-   <p><b>보구 회랑</b> 2–4부터 중립 교전 뒤 생존 진영이 장비를 하나씩 골라요. 내구가 낮은 진영이 먼저랍니다.</p>
-   <p><b>장비와 제작</b> 장비에 마우스를 올리면 추천을 보여 드려요. 재료가 있고 출전 서번트가 장착해서 진형이 강해지면 오른쪽에 알림이 뜹니다. ✓를 누르면 장착까지 해 드려요.</p>
-   <p><b>추적</b> 별표를 붙여 두시면 저 BB쨩이 상점과 보구 회랑에서 표시해 드려요. 추천 루트로 고른 추적은 이번 판 동안 유효해요.</p>
-   <p><b>승부</b> 내구가 0이 되면 탈락이에요. 32라운드까지 남은 진영이 여러 곳이면 내구와 출전 수로 순위를 가립니다.</p>
+  modal(`<h2>BB짱의 작전 안내</h2><p class="fc-catalog-hint">이리 오세요, 선배. 첫 판에서 헤매지 않도록 제가 먼저 알려 드릴게요. 이왕이면 결승에서 만나는 게 재밌잖아요?</p><div class="fc-help">
+   <p><b>영기 소환과 편성</b> 카드에 적힌 1~5성이 소환 비용이에요. 같은 서번트를 같은 강화 단계로 세 기 모으면 한 단계 올라갑니다. 대기석에서 전장으로 끌어 올리면 출전, 상점으로 끌어 놓으면 매각. 고민될 땐 자동 배치에 한 번 맡겨 보세요.</p>
+   <p><b>유대와 촉매</b> 같은 유대의 서로 다른 영기를 함께 출전시키면 보너스가 켜져요. 목표가 정해졌다면 촉매부터 고르세요. 선배가 찾는 유대는 소환 상점의 첫 칸에 우선 챙겨 둘게요.</p>
+   <p><b>골드와 편성 시간</b> 갱신은 2G, 경험치 4는 4G예요. 남겨 둔 10G마다 이자를 1G씩, 최대 5G 받습니다. 첫 편성은 2분, 그 뒤로는 60초예요. 결산은 15초면 지나가니 다음 한 수는 미리 생각해 두시고요.</p>
+   <p><b>보구 회랑과 제작</b> 2–4부터 보스 교전을 마치면 내구가 낮은 진영부터 보구를 골라요. 교전에서 얻은 재료로 공방에서 직접 만들 수도 있답니다. 지금 출전 중인 서번트에게 어울리는 조합은 전장 오른쪽에서 ✓ 한 번이면 제작부터 장착까지 끝이에요.</p>
+   <p><b>장비 추천과 추적</b> 누구에게 줄지 막막하면 장비 위에 마우스를 올리거나, 휴대폰에서 장비를 눌러 보세요. 영기나 보구를 놓치고 싶지 않으면 추적에 별표를 붙여 주세요. 추천 루트에서 고른 별표는 이번 경기 동안만 따라갑니다.</p>
+   <p><b>관위대관</b> 마스터 레벨 5부터, 서로 다른 영기 다섯을 내보내고 1~4성의 주 소속 유대를 두 개 켜면 열려요. 5성이나 클래스 유대의 숫자를 더해 봐도 소용없어요. 필요한 명단은 관위대관 창에서 보여 드릴게요.</p>
+   <p><b>순위와 성정석</b> 내구가 0이면 그 진영은 탈락이에요. 32라운드까지 남으면 내구와 출전 수 순서로 정산합니다. 1위에는 성정석 15개, 2위에는 10개, 3위에는 7개, 나머지는 참가 보상 5개예요. 온라인에서 도중에 나가시면 남은 순위 중 맨 아래로 보내 드립니다. 이 경기로 다시 들어오는 건 없어요, 선배.</p>
   </div><button data-fc="dismiss" class="fc-primary">닫기</button>`);
  }
  function syncMusic() {
@@ -21288,9 +21406,17 @@ const FateChess = (() => {
  }
  function finishPanel() {
   const s = player();
-  modal(`<div class="fc-medal">${s.rank===1?'♛':'✧'}</div><h2>${s.rank===1?'칼데아 우승':'최종 '+s.rank+'위'}</h2>
+  const result = mode==='online' ? remote?.result : match.rewardId && {id:match.rewardId,sq:rules.placementReward(s.rank)};
+  const credited = FateChessRewards.collect(result);
+  modal(`<div class="fc-medal">${s.rank===1?'♛':'✧'}</div><h2>${s.rank===1?text(s.name)+' 우승':'최종 '+s.rank+'위'}</h2>
+    ${result?`<p class="fc-prize${credited?'':' pending'}">${credited?'✦ 성정석 +'+result.sq:'선배, 저장 공간을 확인하고 결과를 다시 열어 주세요.'}</p>`:''}
     <div class="fc-summary">${[['라운드',match.round],['승리',match.wins],['패배',match.losses],['남은 내구',s.hp]].map(([k,v]) => `<div><strong>${v}</strong><span>${k}</span></div>`).join('')}</div>
     ${report()}<footer><button data-fc="dismiss">최종 진형</button>${mode==='online'?'<button class="fc-primary" data-fc="leave-online">매칭 메뉴</button>':'<button class="fc-primary" data-fc="new">새 모의전</button>'}</footer>`,'finish');
+ }
+ function catalystIntro() {
+  modal(`<header class="fc-modal-head"><div><small>BB짱의 편성 안내</small><h2>첫 소환, 누구를 부를까요?</h2></div></header>
+   <p>선배, 이번 판에 모으고 싶은 유대가 있나요? 유대 촉매를 고르면 소환 상점의 첫 칸에 그 유대의 서번트가 나올 확률이 올라가요. 편성 시간은 2분이니까, 도감부터 한 번 구경해 보실래요?</p>
+   <footer><button data-fc="catalyst-later">지금은 넘어가기</button><button class="fc-primary" data-fc="catalyst">유대 촉매 고르기</button></footer>`,'catalyst-intro');
  }
  function openCatalog(key='',catalyst=false,primary=false) {
   catalogKey = key; catalogQuery = ''; catalogCosts = new Set(); catalogPage = 0; catalogUnit = null;
@@ -21304,7 +21430,7 @@ const FateChess = (() => {
   modal(`<header><div><small>${primary?'관위대관 소속':rules.roster.length+'기의 영기'}</small><h2>${catalyst?'유대 촉매':primary?'주 소속 도감':'영기 도감'}</h2></div><button data-fc="dismiss" aria-label="도감 닫기">×</button></header>
    <div class="fc-catalog-filters"><input data-fc-query placeholder="이름 · 보구 검색" aria-label="이름 또는 보구 검색">
    <select data-fc-filter="trait" aria-label="${primary?'주 소속':'유대'}"><option value="">${primary?'모든 주 소속':'모든 유대'}</option>${options}</select>
-   ${catalyst?'<button data-fc="catalog-focus">현재 유대로 설정</button>':primary?'<button data-fc="oath">← 관위대관</button>':'<button data-fc="tracking">☆ 추적 설정</button>'}</div>
+   ${catalyst?'<button data-fc="catalog-focus" class="fc-primary">현재 유대로 설정</button>':primary?'<button data-fc="oath">← 관위대관</button>':'<button data-fc="tracking">☆ 추적 설정</button>'}</div>
    <div class="fc-cost-filters" role="group" aria-label="위계 별성 필터"><button data-fc="catalog-cost" data-i="0" aria-pressed="true">전체</button>${[1,2,3,4,5].map(n => `<button data-fc="catalog-cost" data-i="${n}" style="--price:${colors[n]}" aria-pressed="false">${n}성</button>`).join('')}</div>
    ${catalyst?'<p class="fc-catalog-hint">어떤 유대로 시작하실래요, 선배? 촉매는 상점 첫 칸의 유대를 맞춰 드려요. 나중에 상점에서 바꿀 수도 있답니다.</p>':primary?'<p class="fc-catalog-hint">관위대관에 집계되는 1~4성 주 소속 영기만 보여 드려요.</p>':''}
    <div class="fc-catalog-content"></div>`,'catalog');
@@ -21362,7 +21488,7 @@ const FateChess = (() => {
    <span class="${seat.level>=5?'complete':''}"><small>진영 레벨</small><b>${seat.level} / 5</b></span>
    <span class="${oath.distinct>=5?'complete':''}"><small>서로 다른 출전 영기</small><b>${oath.distinct} / 5</b></span>
    <span class="${oath.origins.length>=2?'complete':''}"><small>활성 소속</small><b>${oath.origins.length} / 2</b></span>
-   </div><p><b>1~4성의 주 소속</b>으로 유대 두 개를 발동해 주세요. 같은 영기는 한 기로 셉니다. 캐스터와 마술 공방은 클래스·특성 유대예요. 5성은 일반 유대에 참여하고 대관 소속 집계에서는 빠져요.</p>
+   </div><p>선배, 주 소속 문양을 두 개 켜 주세요. 대관을 할 때는 각 주 소속의 <b>서로 다른 1~4성 출전 영기</b>만 셉니다. 캐스터나 마술 공방을 다 모으셨다면, 이번엔 소속 문양을 한 번 확인해 보실래요?</p>
    <div class="fc-oath-groups">${groups.slice(0,compact?2:4).map(({key,t,count,needed,members}) => {
     const sorted = members.slice().sort((a,b) => Number(field.has(b))-Number(field.has(a)) ||
      Number(reserve.has(b))-Number(reserve.has(a)) || Number(examples.includes(b))-Number(examples.includes(a)) || rules.units[a].cost-rules.units[b].cost || a-b);
@@ -21375,9 +21501,9 @@ const FateChess = (() => {
  }
  function oathPanel() {
   const s = match.seats[scout], oath = rules.oathStatus(s), recipient = s.pieces.find(u => u.uid===oath.uid);
-  modal(`<header class="fc-modal-head"><div><h2>✦ 관위대관</h2><p>조건을 모두 채우면 출전 중인 1~4성 서번트 한 기의 전투 능력과 보구 위력이 올라가.</p></div><button data-fc="dismiss" aria-label="닫기">×</button></header>
+  modal(`<header class="fc-modal-head"><div><h2>✦ 관위대관</h2><p>선배의 진형에도 왕관 하나쯤은 어울리겠죠? 조건을 채우면 출전 중인 1~4성 한 기의 능력과 보구가 강해져요.</p></div><button data-fc="dismiss" aria-label="닫기">×</button></header>
    ${oathGuide(s,false)}
-   <footer class="fc-oath-footer"><span>${recipient?'대관 영기 · '+text(name(recipient.id)):oath.lowStars?'서번트 상세에서 대관 대상을 지정할 수 있어. 미지정 시 장비와 강화 단계가 높은 영기가 받아.':'대관을 받을 1~4성 서번트를 출전시켜.'}</span><button data-fc="origin-members">모든 주 소속 보기</button></footer>`,'oath');
+   <footer class="fc-oath-footer"><span>${recipient?'대관 영기 · '+text(name(recipient.id)):oath.lowStars?'왕관을 씌울 서번트는 상세에서 지정하세요. 맡겨 두시면 장비와 강화 단계가 높은 영기를 제가 골라 드릴게요.':'왕관을 받을 1~4성 서번트부터 출전시켜 주세요, 선배.'}</span><button data-fc="origin-members">모든 주 소속 보기</button></footer>`,'oath');
  }
  function hideTip() {
   if (!tooltipAnchor) return;
@@ -21399,7 +21525,7 @@ const FateChess = (() => {
    const def = rules.gear[anchor.dataset.gearTip];
    const seat = anchor.closest('.fc-inventory,.fc-inspect') ? match.seats[scout] : player();
    tip.classList.add('fc-gear-tooltip');
-   tip.innerHTML = `<header>${gearIcon(def.key)}<div><h3>${def.name}</h3><small>${def.owner}</small></div></header><p>${def.description}</p>${gearFaces(gearCandidates(seat,def.key))}`;
+   tip.innerHTML = `<header>${gearIcon(def.key)}<h3>${def.name}</h3></header>${gearDescription(def)}${gearFaces(gearCandidates(seat,def.key))}`;
   }
   dialog.append(tip);
   anchor.setAttribute('aria-describedby',tip.id);
@@ -21418,12 +21544,12 @@ const FateChess = (() => {
   const s = player(), item = rules.gear[workshopItem], can = forgeable() && rules.canCraft(s,item.key);
   const stock = s.materials, items = trackedOnly ? rules.items.filter(i => watches.gear.includes(i.key)) : rules.items;
   const state = i => rules.canCraft(s,i.key) ? '제작 가능' : i.recipe.reduce((n,key) => n+Number(stock[key]>0),0)+' / 3';
-  modal(`<header class="fc-modal-head"><div><small>재료 합성</small><h2>보구 공방</h2></div><button data-fc="dismiss" aria-label="닫기">×</button></header>
+  modal(`<header class="fc-modal-head"><div><h2>보구 공방</h2><p>교전에서 챙긴 재료, 여기서 써 보실래요? 필요한 재료 세 개를 모으시면 보구를 만들어 드려요.</p></div><button data-fc="dismiss" aria-label="닫기">×</button></header>
    <div class="fc-forge-stock">${Object.values(rules.materials).map(m => `<span class="${stock[m.key]?'':'empty'}" title="${m.name}">${materialIcon(m.key)}<small>${m.name}</small><b>${stock[m.key] || 0}</b></span>`).join('')}</div>
    <div class="fc-forge-nav"><button data-fc="forge-filter" aria-pressed="${trackedOnly}">★ 추적 장비만</button><button data-fc="tracking" data-key="gear">추적 설정</button></div>
    <div class="fc-forge-grid">${items.map(i => `<button data-fc="recipe" data-key="${i.key}" data-gear-tip="${i.key}" class="${workshopItem===i.key?'selected':''} ${rules.canCraft(s,i.key)?'available':''}">
      ${gearIcon(i.key)}<span><b>${i.name}</b><small>${state(i)}</small></span>${watches.gear.includes(i.key)?'<i class="fc-watch-star">★</i>':''}</button>`).join('') || '<p>추적 중인 장비가 없어요.</p>'}</div>
-   <div class="fc-forge-detail"><div>${gearIcon(item.key)}<span><b>${item.name}</b><small>${item.description}</small></span></div>
+   <div class="fc-forge-detail"><div>${gearIcon(item.key)}<span><b>${item.name}</b>${gearDescription(item)}</span></div>
     <div class="fc-formula">${item.recipe.map(id => `<span class="${stock[id]?'':'missing'}">${materialIcon(id)}<small>${rules.materials[id].name}</small><b>${stock[id] || 0}/1</b></span>`).join('')}</div>
     <footer><button data-fc="forge-watch" data-key="${item.key}" aria-pressed="${watches.gear.includes(item.key)}">${watches.gear.includes(item.key)?'★ 추적 중':'☆ 추적하기'}</button>
      <button class="fc-primary" data-fc="craft" data-key="${item.key}" ${can?'':'disabled'}>제작</button></footer>
@@ -21435,11 +21561,10 @@ const FateChess = (() => {
     <span class="fc-difficulty-art"><img src="${art}" alt="" decoding="async"></span><span class="fc-difficulty-dialogue">${line}</span><strong class="fc-difficulty-name">${label}</strong></button>`).join('')}</div>`,'difficulty');
  }
  function onlineMenu() {
-  const nickname = typeof state!=='undefined' ? state.masterProfile?.name || '' : '';
   modal(`<header class="fc-modal-head"><div><h2>온라인 매칭</h2><p>대기 후 빈 진영에는 최강 AI BB짱이 대신 플레이하겠습니다~</p></div><button data-fc="dismiss" aria-label="닫기">×</button></header>
-   <div class="fc-online-form"><label>닉네임<input data-fc-nickname maxlength="16" autocomplete="nickname" placeholder="마스터" value="${escapeAttr(nickname)}"></label></div>
+   <div class="fc-online-form"><label>진영 이름<input data-fc-faction maxlength="16" placeholder="예: 칼데아" value="${escapeAttr(factionName)}"></label></div>
    <p role="status" class="fc-network-error">${text(connectionError)}</p>
-   <footer>${FateChessOnline.resumable()?'<button data-fc="online-rejoin">기존 경기 재접속</button>':''}<button class="fc-primary" data-fc="online-join">자동 매칭</button></footer>`,'online');
+   <footer><button class="fc-primary" data-fc="online-join">자동 매칭</button></footer>`,'online');
  }
  function launchTutorial() {
   mode = 'tutorial'; remote = null; scout = 0; selected = selectedGear = null; activeBond = '';
@@ -21472,7 +21597,13 @@ const FateChess = (() => {
   }
   if (prep() && step.id==='deploy' && !rules.deployed(seat).length) rules.autoDeploy(seat,bases);
   if (prep() && step.id==='battle') { launchCombat(true); return; }
-  if (++lesson===FATE_CHESS_GUIDE.length) { showMenu(); return; }
+  if (++lesson===FATE_CHESS_GUIDE.length) {
+   const first = !FateChessRewards.tutorialClaimed();
+   const credited = FateChessRewards.collect(FateChessRewards.tutorial);
+   showMenu();
+   modal(`<h2>마슈의 안내를 마쳤습니다</h2><p>${credited?(first?'✦ 성정석 10개를 받았습니다.':'성정석 10개 수령 완료'):'저장 공간을 확인한 뒤 안내를 다시 완료해 주세요.'}</p><footer><button data-fc="dismiss" class="fc-primary">확인</button></footer>`,'guide-finish');
+   return;
+  }
   render();
  }
  function showMenu() {
@@ -21480,13 +21611,53 @@ const FateChess = (() => {
   playback = null; paused = false;
   clearTimeout(draftTimer);
   FateChessOnline.suspend();
-  mode = 'menu'; match = null; scout = 0; remote = null; lesson = -1;
+  mode = 'menu'; match = null; scout = 0; remote = null; lesson = -1; connectDeadline = 0;
   if (sideView==='guide') sideView = 'army';
   render();
+ }
+ function exitReport(result,credited) {
+  return credited ? `기권 · ${result.rank}위 · 참가 보상 성정석 +${result.sq}` : `기권 · ${result.rank}위 · 저장 공간을 확인해 주세요.`;
+ }
+ async function exitOnline(destination,ended=null) {
+  if (leaving) return;
+  leaving = true;
+  const result = (await FateChessOnline.leave()) || ended;
+  const credited = FateChessRewards.collect(result);
+  leaving = false;
+  showMenu();
+  if (destination==='host') { window.chrome.webview.postMessage({type:'chess-close-host'}); return; }
+  if (destination==='close') {
+   dialog.close();
+   if (result?.forfeited) {
+    const message = exitReport(result,credited);
+    if (typeof toast==='function') toast(message);
+    else document.getElementById('fc-exit-status').textContent = message;
+   }
+   return;
+  }
+  if (result?.forfeited) modal(`<h2>이번 경기는 여기까지</h2><p class="fc-prize">${exitReport(result,credited)}</p><footer><button class="fc-primary" data-fc="dismiss">확인</button></footer>`,'exit-result');
+ }
+ function requestExit(destination) {
+  if (mode!=='online') {
+   if (destination==='close') dialog.close(); else showMenu();
+   return;
+  }
+  if (leaving) return;
+  if (!activeOnlineMatch()) { exitOnline(destination); return; }
+  exitDestination = destination;
+  modal(`<header class="fc-modal-head"><h2>경기에서 나가실래요, 선배?</h2></header>
+   <p>지금 나가면 기권이에요. 남은 순위 중 가장 낮은 순위로 패배 처리되고, 이 경기로 돌아올 수 없어요.</p>
+   <footer><button class="fc-primary" data-fc="dismiss">경기 계속하기</button><button data-fc="confirm-exit">기권하고 나가기</button></footer>`,'confirm-exit');
+ }
+ function beforeHostClose() {
+  if (mode!=='online') return true;
+  requestExit('host');
+  return false;
  }
  function continueMatch() {
   if (!solo) return;
   mode = 'single'; match = solo; scout = 0; selected = selectedGear = null;
+  if (!match.rewardId) { match.rewardId = soloRewardId(); persist(); }
   if (!match.deadline || match.deadline<=Date.now()) resetClock();
   render();
   if (fightActive()) runPlayback();
@@ -21495,9 +21666,13 @@ const FateChess = (() => {
  }
  function receiveOnline(packet) {
   const previous = remote, old = match;
+  if (packet.status==='ended') {
+   exitOnline('menu',packet.result);
+   return;
+  }
   if (packet.revision!==undefined && previous?.revision>packet.revision) return;
   remote = packet; remoteOffset = packet.time-Date.now(); connectionError = '';
-  if (packet.status==='queue') { if (previous?.status!=='queue' || previous.humans!==packet.humans) render(); return; }
+  if (packet.status==='queue') { if (previous?.status!=='queue' || previous.humans!==packet.humans) render(); tickClock(); return; }
   const phaseChanged = old?.phase!==packet.match.phase || old?.round!==packet.match.round;
   match = packet.match;
   if (phaseChanged) {
@@ -21506,7 +21681,7 @@ const FateChess = (() => {
    render();
    if (fightActive()) runPlayback();
    else if (match.phase==='finish') finishPanel();
-   else if (prep() && !player().initialFocus) openCatalog('',true);
+   else if (prep() && match.round===1 && !player().initialFocus) catalystIntro();
   } else if (previous?.revision!==packet.revision && !fightActive() && !dialog.querySelector('.fc-overlay')) render();
   tickClock();
  }
@@ -21516,10 +21691,12 @@ const FateChess = (() => {
   if (box) box.textContent = connectionError; else notice(connectionError);
   if (error.status===410) { showMenu(); onlineMenu(); }
  }
- async function joinOnline(resume) {
-  const name = dialog.querySelector('[data-fc-nickname]').value.trim();
+ async function joinOnline() {
+  factionName = dialog.querySelector('[data-fc-faction]').value.trim();
+  try { localStorage.setItem(factionKey,factionName); } catch {}
+  connectDeadline = Date.now()+FateChessOnline.connectMs;
   mode = 'online'; match = null; remote = null; connectionError = ''; render();
-  try { await FateChessOnline.connect(name,resume,receiveOnline,networkError); }
+  try { await FateChessOnline.connect(factionName,connectDeadline,receiveOnline,networkError); }
   catch(error) { connectionError = error.message; showMenu(); onlineMenu(); }
  }
  function onlineAction(type,data={}) {
@@ -21527,17 +21704,17 @@ const FateChess = (() => {
  }
  function resetClock() {
   if (mode!=='single') return;
-  const seconds = {prep:60,result:15,draft:12,draftResult:15}[match.phase];
+  const seconds = {prep:match.round===1?120:60,result:15,draft:12,draftResult:15}[match.phase];
   match.deadline = seconds ? Date.now()+seconds*1000 : 0;
  }
  function tickClock() {
   if (!dialog?.open) return;
-  const limit = mode==='online' ? remote?.until : match?.deadline;
-  const now = Date.now()+(mode==='online'?remoteOffset:0), output = dialog.querySelector('[data-fc-deadline]');
+  const limit = mode==='online' ? (remote?.until ?? connectDeadline) : match?.deadline;
+  const now = Date.now()+(mode==='online' && remote?remoteOffset:0), output = dialog.querySelector('[data-fc-deadline]');
   if (output) {
    output.hidden = !limit;
    const remaining = Math.max(0,Math.ceil((limit-now)/1000));
-   output.querySelector('time').textContent = Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
+   output.querySelector('time').textContent = match ? Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0') : remaining+'초';
    output.classList.toggle('urgent',limit-now<=8000);
   }
   if (mode!=='single' || !limit || now<limit) return;
@@ -21555,15 +21732,18 @@ const FateChess = (() => {
   if (dialog.open) syncMusic();
   const focus = document.activeElement?.dataset;
   if (mode==='menu' || !match) {
-   dialog.innerHTML = `<div class="fc-shell fc-lobby"><button class="fc-close" data-fc="close" aria-label="페토체스 나가기">×</button><div class="fc-lobby-content">
-    <div class="fc-lobby-mark">✧</div><h1>페토체스 <small>(가명)</small></h1>
+   const quartz = FateChessRewards.wallet();
+   dialog.innerHTML = `<div class="fc-shell fc-lobby"><button class="fc-close" data-fc="close" aria-label="시뮬라크라 나가기">×</button><div class="fc-lobby-content">
+    <div class="fc-lobby-mark">✧</div><h1>${gameWordmark}</h1>
     ${mode==='online'?`<p class="fc-queue-state" role="status">${remote?.status==='queue'?'매칭 중 · '+remote.humans+'/8명':'매칭 서버 연결 중'}</p><p class="fc-network-error" role="status">${text(connectionError)}</p>
-     <div><button data-fc="leave-online">매칭 취소</button></div>`:
-     `<div class="fc-mode-grid"><button data-fc="tutorial"><b>튜토리얼</b><span>마슈와 소환·편성 연습</span></button>
+     <div class="fc-queue-clock" data-fc-deadline role="timer"><span>${remote?.status==='queue'?'매칭 남은 시간':'서버 연결 남은 시간'}</span><time></time></div><div><button data-fc="leave-online">매칭 취소</button></div>`:
+     `${quartz!==null?`<p class="fc-lobby-balance">✦ 성정석 <b>${quartz.toLocaleString('ko-KR')}</b></p>`:''}
+      <div class="fc-mode-grid"><button data-fc="tutorial"><b>튜토리얼</b><span>마슈와 소환·편성 연습<small>${FateChessRewards.tutorialClaimed()?'★ 성정석 10개 수령 완료':'✦ 첫 완료 보상 · 성정석 10개'}</small></span></button>
       <button data-fc="${solo&&solo.phase!=='finish'?'continue':'new'}"><b>싱글</b><span>${solo&&solo.phase!=='finish'?'진행 중인 모의전':'세 가지 난이도'}</span></button>
       <button data-fc="online-menu"><b>멀티</b><span>최대 8명 자동 매칭</span></button></div>
      <div><button data-fc="catalog">영기 도감</button><button data-fc="tracking">유대 도감</button><button data-fc="help">규칙</button>${settingsButton()}</div>`}
    </div></div>`;
+   tickClock();
    return;
   }
   const s = match.seats[scout];
@@ -21630,7 +21810,7 @@ const FateChess = (() => {
   combatActors(timeline[0]);
   function deliver(p,batch) {
    combatActors(batch.frame);
-   p.hold = p.fx.process(batch.events,rate);
+   p.hold = p.fx.process(batch.events,1);
    if (batch.events.some(event => event.kind==='overtime')) dialog.querySelector('.fc-battle-alert').textContent = '영맥 과부하';
   }
   const tick = now => {
@@ -21641,11 +21821,11 @@ const FateChess = (() => {
      p.pending.wait -= delta;
      if (p.pending.wait<=0) { deliver(p,p.pending); p.pending = null; }
     } else if (p.hold>0) p.hold -= delta;
-    else p.elapsed += delta*rate;
+    else p.elapsed += delta;
     const step = Math.min(timeline.length-1,Math.floor(Math.max(0,p.elapsed-450)/rules.tickMs));
     if (step>p.index) {
      const batch = {frame:timeline[step],events:timeline.slice(p.index+1,step+1).flatMap(frame => frame.events)};
-     const wait = p.fx.prepare(batch.events,rate);
+     const wait = p.fx.prepare(batch.events,1);
      if (wait) p.pending = {...batch,wait}; else deliver(p,batch);
      p.index = step;
     }
@@ -21684,7 +21864,8 @@ const FateChess = (() => {
   selected = null; selectedGear = null; activeBond = ''; scout = 0; noticeText = ''; forgeCollapsed = false;
   mode = 'single'; remote = null; lesson = -1;
   match = rules.create(crypto.getRandomValues(new Uint32Array(1))[0],difficulty);
-  resetClock(); persist(); render(); openCatalog('',true);
+  match.rewardId = soloRewardId();
+  resetClock(); persist(); render(); catalystIntro();
  }
  function launchCombat(force=false) {
   if (mode==='online') { if (spendable()) onlineAction('ready'); return; }
@@ -21759,9 +21940,7 @@ const FateChess = (() => {
    onlineAction('focus',{key}).then(reply=>{if(reply?.accepted)render();});
    return;
   }
-  const initial = !player().initialFocus && match.round===1;
   if (!rules.chooseFocus(match,player(),key)) return;
-  if (initial) resetClock();
   persist(); render(); notice(key ? firstLabel(key)+' 촉매 설정' : '유대 촉매 해제');
  }
  function sellPiece(uid) {
@@ -21795,8 +21974,9 @@ const FateChess = (() => {
    return;
   }
   syncMusic();
-  if (action==='close') { dialog.close(); return; }
-  if (action==='menu') { showMenu(); return; }
+  if (action==='close') { requestExit('close'); return; }
+  if (action==='menu') { requestExit('menu'); return; }
+  if (action==='confirm-exit') { exitOnline(exitDestination); return; }
   if (action==='tutorial') { launchTutorial(); return; }
   if (action==='lesson-next') { advanceLesson(); return; }
   if (action==='lesson-prev') { if (lesson>0 && !fightActive()) { lesson--; render(); } return; }
@@ -21805,8 +21985,8 @@ const FateChess = (() => {
   if (action==='single-new' && Object.hasOwn(rules.difficulties,data.key)) { newMatch(data.key); return; }
   if (action==='continue') { continueMatch(); return; }
   if (action==='online-menu') { onlineMenu(); return; }
-  if (action==='online-join'||action==='online-rejoin') { joinOnline(action==='online-rejoin'); return; }
-  if (action==='leave-online') { FateChessOnline.leave(); showMenu(); return; }
+  if (action==='online-join') { joinOnline(); return; }
+  if (action==='leave-online') { requestExit('menu'); return; }
   if (action==='help') { help(); return; }
   if (action==='dismiss') { dismiss(); return; }
   if (action==='catalog') { openCatalog(); return; }
@@ -21868,6 +22048,7 @@ const FateChess = (() => {
   if (action==='members') { openCatalog(data.key); return; }
   if (action==='origin-members') { openCatalog(data.key,false,true); return; }
   if (action==='catalyst') { openCatalog(player().focus,true); return; }
+  if (action==='catalyst-later') { setFocus(''); return; }
   if (action==='catalog-focus') { setFocus(catalogKey); return; }
   if (action==='catalog-link') {
    catalogKey = data.key; catalogQuery = ''; catalogPage = 0; catalogUnit = null;
@@ -21901,10 +22082,6 @@ const FateChess = (() => {
    scout = Number(data.i); selected = null; selectedGear = null; activeBond = ''; render(); return;
   }
   if (fightActive()) {
-   if (action==='speed') {
-    rate = Number(data.i);
-    for (const button of dialog.querySelectorAll('[data-fc="speed"]')) button.setAttribute('aria-pressed',String(Number(button.dataset.i)===rate));
-   }
    if (action==='pause') { paused = !paused; dialog.querySelector('[data-fc="pause"]').textContent = paused?'재생':'일시정지'; }
    if (action==='skip') endCombat();
    return;
@@ -22025,6 +22202,7 @@ const FateChess = (() => {
  }
  function open() {
   FateChessEffects.unlock();
+  FateChessOnline.collectExits();
   if (!dialog) {
    dialog = document.createElement('dialog');
    dialog.className = 'fc-dialog'; dialog.setAttribute('aria-label',gameName);
@@ -22066,6 +22244,13 @@ const FateChess = (() => {
     catalogPage = 0; catalogUnit = null; updateCatalog();
    });
    dialog.addEventListener('cancel',event => {
+    if (mode==='single') { event.preventDefault(); dialog.close(); return; }
+    if (mode==='online') {
+     event.preventDefault();
+     if (dialog.querySelector('[data-kind="confirm-exit"]')) dismiss();
+     else requestExit('close');
+     return;
+    }
     if (tooltipAnchor) { event.preventDefault(); hideTip(); return; }
     const prompt = dialog.querySelector('.fc-overlay');
     if (!prompt) return;
@@ -22076,7 +22261,8 @@ const FateChess = (() => {
     if (playback) cancelAnimationFrame(playback.raf);
     clearTimeout(draftTimer);
     clearInterval(countdown);
-    FateChessOnline.suspend();
+    if (mode==='online') FateChessOnline.leave().then(FateChessRewards.collect);
+    else FateChessOnline.suspend();
     FateChessMusic.stop();
     clearTimeout(settlementTimer); settlement = '';
     if (typeof setBgmPausedForChess==='function') setBgmPausedForChess(false);
@@ -22116,6 +22302,8 @@ const FateChess = (() => {
    });
   }
   if (dialog.open) return;
+  const status = document.getElementById('fc-exit-status');
+  if (status) status.textContent = '';
   scout = 0; selected = null; selectedGear = null; activeBond = ''; draftChoice = null;
   render(); dialog.showModal();
   if (typeof setBgmPausedForChess==='function') setBgmPausedForChess(true);
@@ -22123,6 +22311,8 @@ const FateChess = (() => {
   countdown = setInterval(tickClock,240);
  }
  function install() {
+  FateChessRewards.sync();
+  FateChessOnline.collectExits();
   const view = document.getElementById('view-missions');
   if (!view || document.getElementById('fateChessEntry')) return;
   const entry = document.createElement('button');
@@ -22130,7 +22320,12 @@ const FateChess = (() => {
   entry.innerHTML = '<i aria-hidden="true">✧</i><span><small>칼데아 영기 모의전</small><strong>'+gameName+'</strong></span><b>입장 →</b>';
   entry.addEventListener('click',open); view.prepend(entry);
  }
- return {install,open,openSettings};
+ window.addEventListener('beforeunload',event=>{
+  if (!activeOnlineMatch() || leaving || window.chrome?.webview) return;
+  event.preventDefault();
+  event.returnValue = '';
+ });
+ return {install,open,openSettings,beforeHostClose};
 })();
 const installBeforeFateChess = installRpg;
 installRpg = function(...args) {
@@ -22140,6 +22335,34 @@ installRpg = function(...args) {
 };
 
 if (window.__FGF_PUBLIC__) {
+ const publicRates = [0,14,20,24,22,20];
+ const publicTierWeight = {'신령급':.8,'외신계약자':.75,'주신급':.85,'비스트급':.7};
+ const tierWeight = tier => publicTierWeight[tier] ?? 1;
+ let previousPool, totals;
+ summonWeight = servant => {
+  if (previousPool!==pool) {
+   previousPool = pool;
+   totals = [0,0,0,0,0,0];
+   for (const candidate of summonCandidatesV29()) totals[candidate.rarity] += tierWeight(candidate.loreTier);
+  }
+  return totals[servant.rarity] ? publicRates[servant.rarity]*tierWeight(servant.loreTier)/totals[servant.rarity] : 0;
+ };
+ const publicSummonPool = renderSummonPoolV29;
+ renderSummonPoolV29 = () => {
+  publicSummonPool();
+  const poolPanel = document.getElementById('summonPoolV29');
+  if (!poolPanel || poolPanel.querySelector('[data-public-rates]')) return;
+  const rates = publicRates.slice(1).map((chance,i)=>`${i+1}성 ${chance}%`).join(' · ');
+  poolPanel.insertAdjacentHTML('afterbegin',`<p data-public-rates><strong>BETA 소환 확률</strong>　${rates}</p>`);
+ };
+ const publicTierInfo = openTierInfo;
+ openTierInfo = tier => {
+  for (const name of TIER_ORDER) {
+   const servant = pool.find(entry=>entry.loreTier===name);
+   if (servant) tierInfo[name].chance = summonWeight(servant);
+  }
+  return publicTierInfo(tier);
+ };
  const chapterComing = () => toast('제1특이점 · 사룡백년전쟁 오를레앙은 준비 중입니다.');
  chapterOneUnlockedV35 = () => false;
  rpgMissionUnlocked = id => Number(id)===0;

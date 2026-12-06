@@ -94,23 +94,23 @@ function createFateChessContent(catalog,lore,kits,costOf) {
   data.members = [];
  }
  const items = [
-  ['excalibur','엑스칼리버','아르토리아 펜드래곤','검격',{attack:14,power:14,cleave:17}],
-  ['avalon','아발론','아르토리아의 성검집','수호',{hp:11,restore:24}],
-  ['gaeBolg','게이 볼그','쿠 훌린','검격',{crit:15,penetration:14,hunter:14}],
-  ['rhoAias','로 아이아스','아이아스의 방패 · 에미야','수호',{armor:16,resist:13,shield:15}],
-  ['cybele','키벨레','메두사의 석화의 마안','술식',{mana:18,freeze:1.2}],
-  ['ruleBreaker','룰 브레이커','메데이아','술식',{magic:16,shred:10,breakShield:1}],
-  ['vimana','비마나','길가메시의 천공 비행선','기동',{speed:17,rush:2}],
-  ['vasavi','바사비 샤크티','카르나','술식',{power:25,burn:35}],
-  ['aegis','아이기스','그리스 신화의 신성 방패','수호',{armor:22,thorn:18}],
-  ['babylon','게이트 오브 바빌론','길가메시','술식',{mana:10,chain:74}],
-  ['balmung','발뭉','지크프리트','검격',{attack:12,cleave:30,focus:12}],
-  ['requiem','레퀴엠 포 데스','볼프강 아마데우스 모차르트','지원',{mana:16,shred:9,burn:20}],
-  ['camelot','로드 카멜롯','마슈 키리에라이트','수호',{resist:17,teamShield:10}],
-  ['barrel','블랙 배럴','마슈의 대형 마술병장','검격',{attack:12,hunter:25}],
-  ['failnaught','페일노트','트리스탄','기동',{speed:10,crit:8,flurry:41}],
-  ['kavacha','카바차 & 쿤달라','카르나의 황금 갑옷','수호',{hp:13,resist:13,guard:25}],
- ].map(([key,name,owner,type,mods],index) => ({key,name,owner,type,mods,index,description:describe(mods)}));
+  ['excalibur','엑스칼리버','별이 벼려 낸 성검. 기사왕이 검을 들어 올리자, 전장에서 스러진 이들이 끝내 놓지 않았던 소망이 한 줄기 빛으로 모였다.','검격',{attack:14,power:14,cleave:17}],
+  ['avalon','아발론','바다 건너 닿을 수 없는 요정향. 마지막 전투를 마친 왕이 칼을 거두면, 성검을 품은 검집은 그 먼 낙원의 문을 연다.','수호',{hp:11,restore:24}],
+  ['gaeBolg','게이 볼그','붉은 창끝이 움직이는 순간, 이미 심장은 꿰뚫려 있다. 얼스터의 맹견은 그 한 번의 찌르기로 싸움의 결말부터 정한다.','검격',{crit:15,penetration:14,hunter:14}],
+  ['rhoAias','로 아이아스','트로이의 해안에서 헥토르의 창을 받아낸 방벽. 투창이 꽂힐 때마다 꽃잎이 한 겹씩 지고, 최후의 한 겹이 방패 뒤의 목숨을 지킨다.','수호',{armor:16,resist:13,shield:15}],
+  ['cybele','키벨레','마안의 봉인이 풀리는 순간, 자줏빛 시선이 전장을 훑는다. 달아나려던 자들은 돌이 된 발보다 먼저 자신의 숨이 멎는 소리를 듣는다.','술식',{mana:18,freeze:1.2}],
+  ['ruleBreaker','룰 브레이커','마녀가 칼끝을 대는 것만으로 맹세와 술식이 풀려난다. 몇 겹의 결계를 세운 마술사도 자신이 맺은 계약이 무너지는 순간만큼은 붙잡을 수 없다.','술식',{magic:16,shred:10,breakShield:1}],
+  ['vimana','비마나','황금의 왕좌가 날개를 펴자, 닿을 수 없던 하늘마저 왕의 뜰이 된다. 지상에서 올려다보면 가장 먼저 보이는 것은 새벽빛처럼 번지는 금빛 항적이다.','기동',{speed:17,rush:2}],
+  ['vasavi','바사비 샤크티','태양신의 아들이 황금 갑옷을 바쳐 얻은 단 한 번의 창. 신들의 왕이 내린 번개가 창끝에 모이면, 그 일격을 가로막을 신마저 사라진다.','술식',{power:25,burn:35}],
+  ['aegis','아이기스','올림포스의 전장을 가른 방패. 아테나가 그것을 들어 올리자, 방패의 위광을 올려다본 군세에서 먼저 흔들린 것은 창끝이었다.','수호',{armor:22,thorn:18}],
+  ['babylon','게이트 오브 바빌론','우루크의 왕이 모은 보물이 잠든 황금의 문. 왕이 손을 들어 보물고를 열자, 후세에 전설이 될 무장들이 일제히 전장을 조준한다.','술식',{mana:10,chain:74}],
+  ['balmung','발뭉','사룡의 목을 벤 검에 쌓인 황혼의 마력. 지크프리트가 칼자루를 고쳐 쥐자, 지평선을 쓸고 간 빛 위로 용의 날개가 떨어진다.','검격',{attack:12,cleave:30,focus:12}],
+  ['requiem','레퀴엠 포 데스','천재가 끝내 마침표를 찍지 못한 진혼곡. 아마데우스가 두 손을 펼치면, 숨죽인 전장에 죽은 자들을 위한 마지막 연주가 시작된다.','지원',{mana:16,shred:9,burn:20}],
+  ['camelot','로드 카멜롯','어린 기사가 지켜 내기로 한 사람들 앞에 흰 성벽이 솟는다. 마슈가 방패를 든 한, 원탁이 지켜 온 이상은 한 걸음도 물러서지 않는다.','수호',{resist:17,teamShield:10}],
+  ['barrel','블랙 배럴','별처럼 오래 산 존재에게도 남은 시간은 있다. 그 종말을 재어 탄환에 싣는 순간, 영원을 자처하던 것에도 처음으로 끝이 생긴다.','검격',{attack:12,hunter:25}],
+  ['failnaught','페일노트','슬픔의 기사가 현을 한 줄 뜯는다. 바람이 보이지 않는 화살이 되어 지나가고, 상대는 현의 울림이 잦아들기도 전에 맞는다.','기동',{speed:10,crit:8,flurry:41}],
+  ['kavacha','카바차 & 쿤달라','태양의 아들과 함께 태어난 황금의 무장. 카르나가 스스로 벗어 건네기 전까지, 그 빛은 자애로운 햇살이 닿듯 몸에서 한순간도 떨어지지 않았다.','수호',{hp:13,resist:13,guard:25}],
+ ].map(([key,name,flavor,type,mods],index) => ({key,name,flavor,type,mods,index,description:describe(mods)}));
  const gear = Object.fromEntries(items.map(item => [item.key,item]));
  const materials = Object.fromEntries([
   ['obsidian','흑요예인'],['grease','흑수지'],['fang','용의 송곳니'],

@@ -19,8 +19,10 @@ jobs:
           RELEASE_REPOSITORY: ${{ github.repository }}
           MATCH_URL: ${{ vars.MATCH_URL }}
         run: |
-          $gameVersion = (Get-Content -LiteralPath 'data.json' -Raw | ConvertFrom-Json).version
+          $manifest = Get-Content -LiteralPath 'data.json' -Raw | ConvertFrom-Json
+          $gameVersion = $manifest.version
           if ($env:RELEASE_TAG -ne ('v'+$gameVersion)) { throw 'Tag must match the game version' }
+          if ($manifest.archiveRoot -notmatch '^Fate-Grand-Fake-[0-9]+\.[0-9]+(?:\.[0-9]+)?-BETA$') { throw 'Invalid public archive name' }
           $matchUrl = if ($env:MATCH_URL) { $env:MATCH_URL } else { (Get-Content -LiteralPath 'public/matchmaking.json' -Raw | ConvertFrom-Json).matchUrl }
           if ($matchUrl) {
             if ($matchUrl -notmatch '^https://[A-Za-z0-9.-]+(?::[0-9]+)?/?$') { throw 'Invalid MATCH_URL' }
@@ -30,7 +32,7 @@ jobs:
               throw "Deploy the matchmaking server for $env:RELEASE_TAG before publishing the client."
             }
           }
-          $releaseRoot = Join-Path $env:RUNNER_TEMP 'Chaldea-Public'
+          $releaseRoot = Join-Path $env:RUNNER_TEMP $manifest.archiveRoot
           $releaseGame = New-Item -ItemType Directory -Path (Join-Path $releaseRoot 'game') -Force
           Copy-Item -Path 'desktop/*' -Destination $releaseRoot
           Copy-Item -LiteralPath 'public/assets' -Destination $releaseGame -Recurse
@@ -42,20 +44,34 @@ jobs:
           $chess = Get-Content -LiteralPath 'public/chess.html' -Raw
           $chess = [regex]::Replace($chess,'window\.__FGF_MATCH_URL__="[^"]*";',('window.__FGF_MATCH_URL__='+$matchLiteral+';'))
           Set-Content -LiteralPath (Join-Path $releaseGame 'chess.html') -Value $chess -Encoding utf8
-          $config = @{version=$gameVersion;repository=$env:RELEASE_REPOSITORY;matchUrl=$matchUrl} | ConvertTo-Json -Compress
+          $config = @{version=$gameVersion;title=$manifest.title;repository=$env:RELEASE_REPOSITORY;matchUrl=$matchUrl} | ConvertTo-Json -Compress
           Set-Content -LiteralPath (Join-Path $releaseRoot 'update.json') -Value $config -Encoding utf8
-          $archive = "Fate-Grand-Fake-$env:RELEASE_TAG-Public-Portable.zip"
+          $archive = $manifest.archiveRoot+'.zip'
           Compress-Archive -LiteralPath $releaseRoot -DestinationPath $archive -CompressionLevel Optimal
           $sha = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -LiteralPath "$archive.sha256.txt" -Value "$sha  $archive" -Encoding ascii
+          # Versions through v3.50 require the original asset name and directory when updating.
+          $legacyRoot = Join-Path $env:RUNNER_TEMP 'Chaldea-Public'
+          Copy-Item -LiteralPath $releaseRoot -Destination $legacyRoot -Recurse
+          $legacy = "Fate-Grand-Fake-$env:RELEASE_TAG-Public-Portable.zip"
+          Compress-Archive -LiteralPath $legacyRoot -DestinationPath $legacy -CompressionLevel Optimal
+          foreach ($package in @(@{file=$archive;folder=$manifest.archiveRoot},@{file=$legacy;folder='Chaldea-Public'})) {
+            $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $package.file).Path)
+            try {
+              if (!$zip.GetEntry($package.folder+'/FateGrandFake.exe') -or !$zip.GetEntry($package.folder+'/update.json') -or
+                  ($zip.Entries.FullName -match '[/\\](SaveData|DeveloperData|QA-SaveData|QA-DeveloperData)[/\\]')) { throw 'Invalid portable ZIP contents' }
+            } finally { $zip.Dispose() }
+          }
       - name: Publish release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          $archive = "Fate-Grand-Fake-$env:RELEASE_TAG-Public-Portable.zip"
+          $manifest = Get-Content -LiteralPath 'data.json' -Raw | ConvertFrom-Json
+          $archive = $manifest.archiveRoot+'.zip'
+          $legacy = "Fate-Grand-Fake-$env:RELEASE_TAG-Public-Portable.zip"
           gh release view $env:RELEASE_TAG *> $null
           if ($LASTEXITCODE -eq 0) { throw 'This version already has a release. Publish a new tag for an update.' }
-          gh release create $env:RELEASE_TAG $archive "$archive.sha256.txt" --verify-tag --generate-notes --latest
+          gh release create $env:RELEASE_TAG $archive "$archive.sha256.txt" "$legacy#기존 v3.50 설치본 자동 업데이트용" --verify-tag --title $manifest.title --notes-file '.github/release-notes.md' --latest
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

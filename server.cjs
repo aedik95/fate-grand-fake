@@ -44,18 +44,23 @@ function createServer({rules,bases,version,web=path.join(__dirname,'public'),tim
     if (url.pathname==='/api/chess/queue' && req.method==='POST') {
      const request = await body(req);
      if (request.version!==version) return json(res,409,{error:'멀티플레이 클라이언트 업데이트가 필요합니다.'});
-     if (typeof request.name!=='string') return json(res,400,{error:'닉네임을 확인해 주세요.'});
+     if (typeof request.name!=='string') return json(res,400,{error:'진영 이름을 확인해 주세요.'});
      const key = matchmaking.join(request.name);
      return json(res,200,{key,...matchmaking.view(key)});
     }
-    const key = /^Bearer ([\w-]{32})$/.exec(req.headers.authorization || '')?.[1];
+    let key = /^Bearer ([\w-]{32})$/.exec(req.headers.authorization || '')?.[1];
+    if (url.pathname==='/api/chess/leave' && req.method==='POST') {
+     if (!key) {
+      const request = await body(req);
+      if (typeof request.key==='string' && /^[\w-]{32}$/.test(request.key)) key=request.key;
+     }
+     return key ? json(res,200,matchmaking.leave(key)) : json(res,401,{error:'매칭 세션을 확인할 수 없습니다.'});
+    }
     if (!key) return json(res,401,{error:'매칭 세션을 확인할 수 없습니다.'});
     let accepted;
     if (url.pathname==='/api/chess/action' && req.method==='POST') {
      const command = await body(req);
      accepted = matchmaking.act(key,command);
-    } else if (url.pathname==='/api/chess/leave' && req.method==='POST') {
-     return json(res,200,{accepted:matchmaking.leave(key)});
     } else if (url.pathname!=='/api/chess/state' || req.method!=='GET') {
      return json(res,404,{error:'요청을 찾을 수 없습니다.'});
     }
@@ -63,7 +68,7 @@ function createServer({rules,bases,version,web=path.join(__dirname,'public'),tim
     return state ? json(res,200,{accepted,...state}) : json(res,410,{error:'매칭 세션이 종료됐습니다.'});
    }
    if (req.method!=='GET' && req.method!=='HEAD') return json(res,405,{error:'지원하지 않는 요청입니다.'});
-   const relative = url.pathname==='/' ? 'index.html' : url.pathname==='/chess' ? 'chess.html' : decodeURIComponent(url.pathname).slice(1);
+   const relative = url.pathname==='/' ? 'index.html' : ['/simulacra','/chess'].includes(url.pathname) ? 'chess.html' : decodeURIComponent(url.pathname).slice(1);
    const file = path.resolve(fileRoot,relative), ext = path.extname(file);
    if (!file.startsWith(fileRoot+path.sep) || !types[ext]) return json(res,404,{error:'파일이 없습니다.'});
    const info = await fs.promises.stat(file).catch(() => null);
