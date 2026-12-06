@@ -73,5 +73,12 @@ jobs:
           $legacy = "Fate-Grand-Fake-$env:RELEASE_TAG-Public-Portable.zip"
           gh release view $env:RELEASE_TAG *> $null
           if ($LASTEXITCODE -eq 0) { throw 'This version already has a release. Publish a new tag for an update.' }
-          gh release create $env:RELEASE_TAG $archive "$archive.sha256.txt" "$legacy#기존 v3.50 설치본 자동 업데이트용" --verify-tag --title $manifest.title --notes-file '.github/release-notes.md' --latest
+          # Legacy launchers decode release metadata using the Windows system code page.
+          $notes = Get-Content -LiteralPath '.github/release-notes.md' -Raw
+          $portableNotes = [regex]::Replace($notes,'[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\x00-\x7F]',{
+            param($match) '&#x'+[char]::ConvertToUtf32($match.Value,0).ToString('X')+';'
+          })
+          $notesFile = Join-Path $env:RUNNER_TEMP 'public-release-notes.md'
+          Set-Content -LiteralPath $notesFile -Value $portableNotes -Encoding ascii
+          gh release create $env:RELEASE_TAG $archive "$archive.sha256.txt" "$legacy#Automatic update package for v3.50 and earlier" --verify-tag --title $manifest.title --notes-file $notesFile --latest
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
