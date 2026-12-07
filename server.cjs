@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const createMatchmaking = require('./matchmaking.cjs');
+const {createUsage} = require('./usage.cjs');
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
  '.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2',
  '.ogg':'audio/ogg','.mp3':'audio/mpeg','.wav':'audio/wav','.svg':'image/svg+xml'};
@@ -25,8 +26,9 @@ function mediaRange(value,length) {
  return {start,end};
 }
 
-function createServer({rules,bases,version,web=path.join(__dirname,'public'),timing}) {
+function createServer({rules,bases,version,web=path.join(__dirname,'public'),timing,usageLog}) {
  const matchmaking = createMatchmaking(rules,bases,timing);
+ const usage = createUsage({write:usageLog});
  const fileRoot = path.resolve(web);
  const json = (res,status,data) => {
   res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
@@ -39,6 +41,11 @@ function createServer({rules,bases,version,web=path.join(__dirname,'public'),tim
   try {
    const url = new URL(req.url,'http://localhost');
    if (url.pathname==='/health') return json(res,200,{status:'ok',version});
+   if (url.pathname==='/api/usage') {
+    if (req.method!=='POST' || !req.headers.origin || new URL(req.headers.origin).host!==req.headers.host) return json(res,403,{});
+    const sample = await body(req);
+    return usage.record(sample || {}) ? json(res,204,{}) : json(res,400,{});
+   }
    if (url.pathname.startsWith('/api/chess/')) {
     if (req.method==='OPTIONS') return json(res,204,{});
     if (url.pathname==='/api/chess/queue' && req.method==='POST') {
@@ -95,8 +102,10 @@ function createServer({rules,bases,version,web=path.join(__dirname,'public'),tim
   }
  });
  const heartbeat = setInterval(() => matchmaking.tick(),250);
+ const usageTimer = setInterval(()=>usage.sample(matchmaking.participation()),5000);
  heartbeat.unref();
- service.on('close',() => clearInterval(heartbeat));
+ usageTimer.unref();
+ service.on('close',() => { clearInterval(heartbeat); clearInterval(usageTimer); });
  return service;
 }
 
@@ -105,7 +114,7 @@ if (require.main===module) {
  const content = require('./fate-chess-content.js')(data.catalog,data.lore,data.kits,u=>data.stars[u.assetId]);
  const rules = require('./fate-chess-rules.js')(content);
  const port = Number(process.env.PORT || 8787);
- createServer({rules,bases:data.bases,version:data.version}).listen(port,process.env.HOST || '0.0.0.0',() => {
+ createServer({rules,bases:data.bases,version:data.version,usageLog:line=>process.stdout.write(line+'\n')}).listen(port,process.env.HOST || '0.0.0.0',() => {
   process.stdout.write('Fate Chess '+data.version+' listening on '+port+'\n');
  });
 }

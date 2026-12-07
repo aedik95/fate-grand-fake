@@ -18,6 +18,8 @@ Fate/Grand Order의 세계를 바탕으로 만든 비영리 팬 RPG입니다. �
 
 [브라우저에서 시뮬라크라 열기](https://fate-grand-fake-match.onrender.com/simulacra)
 
+[시뮬라크라 공개 안내](https://aedik95.github.io/fate-grand-fake/)에서 모바일·PC 브라우저 플레이와 Windows판 다운로드로 이동할 수 있습니다.
+
 <details>
 <summary>서버 실행과 공개판 배포</summary>
 

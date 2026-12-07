@@ -214,7 +214,12 @@ function createMatchmaking(rules,bases,{clock=Date.now,queueMs=14000,firstPrepMs
   tick(now);
   return {accepted:true,result:resultFor(session)};
  }
- return {join,view,act,leave,tick};
+ function participation() {
+  let players = 0;
+  for (const room of rooms) players += aliveHumans(room).size;
+  return {players,queued:queue.filter(online).length};
+ }
+ return {join,view,act,leave,tick,participation};
 }
 
 module.exports = createMatchmaking;
